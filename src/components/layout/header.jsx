@@ -49,10 +49,11 @@ export default function Header({ data }) {
             return;
           }
 
-          const currentScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+          const currentScrollY =
+            window.scrollY || document.documentElement.scrollTop || 0;
           const maxScroll = Math.max(
             0,
-            document.documentElement.scrollHeight - window.innerHeight
+            document.documentElement.scrollHeight - window.innerHeight,
           );
 
           // Always visible and unstuck near the top of the page
@@ -77,7 +78,10 @@ export default function Header({ data }) {
           const delta = currentScrollY - lastScrollY;
 
           // Reset accumulation if scroll direction flipped
-          if ((delta > 0 && accumulatedScroll < 0) || (delta < 0 && accumulatedScroll > 0)) {
+          if (
+            (delta > 0 && accumulatedScroll < 0) ||
+            (delta < 0 && accumulatedScroll > 0)
+          ) {
             accumulatedScroll = 0;
           }
           accumulatedScroll += delta;
