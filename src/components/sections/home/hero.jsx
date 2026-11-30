@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/common/button";
 import Heading from "@/components/common/heading";
@@ -55,23 +54,21 @@ export default function Hero({ data }) {
               </Button>
             </Reveal>
           ) : null}
-          {data?.button_url && (
-            <Link
-              href={data.button_url}
-              aria-label={data.button_title}
-              className="absolute right-0 bottom-0 hidden size-12 items-center justify-center sm:flex lg:-right-4 lg:-bottom-14"
-            >
-              <span className="relative block aspect-[50/14.7] w-10 rotate-90 animate-[bob_2.4s_ease-in-out_infinite] lg:w-12.25 motion-reduce:animate-none">
-                <Image
-                  src="/images/arrow-down.svg"
-                  alt="Scroll down"
-                  title="Scroll down"
-                  fill
-                  className="object-contain"
-                />
-              </span>
-            </Link>
-          )}
+          <a
+            href="#what-we-do"
+            aria-label="Scroll to the next section"
+            className="absolute right-0 bottom-0 hidden size-12 items-center justify-center sm:flex lg:-right-4 lg:-bottom-14"
+          >
+            <span className="relative block aspect-[50/14.7] w-10 rotate-90 animate-[bob_2.4s_ease-in-out_infinite] lg:w-12.25 motion-reduce:animate-none">
+              <Image
+                src="/images/arrow-down.svg"
+                alt="Scroll down"
+                title="Scroll down"
+                fill
+                className="object-contain"
+              />
+            </span>
+          </a>
         </div>
       </div>
     </section>

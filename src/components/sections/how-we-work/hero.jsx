@@ -55,8 +55,8 @@ export default function Hero({ data, banner }) {
       </div>
 
       <a
-        href={data?.scroll?.href}
-        aria-label={data?.scroll?.label}
+        href={data?.scroll?.href || "#our-approach"}
+        aria-label={data?.scroll?.label || "Scroll to our approach"}
         className="absolute right-4 bottom-6 hidden size-12 items-center justify-center sm:flex lg:right-[calc(90*var(--u))] lg:bottom-[calc(80*var(--u))]"
       >
         <span className="relative block aspect-[50/14.7] w-10 rotate-90 animate-[bob_2.4s_ease-in-out_infinite] lg:w-12.25 motion-reduce:animate-none">

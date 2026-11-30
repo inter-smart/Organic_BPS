@@ -13,3 +13,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Partner logo grid drag (2026-11-19)
 - Keep the Swiper in its default snap mode; do not enable FreeMode.
+
+## Partner logo grid slider (2026-11-30)
+- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module). Enough slides are provided to support multi-row looping.
+
+## Framework steps slider (2026-11-30)
+- FrameworkSteps in methodology section (how-we-work) uses Swiper slider instead of a static grid, responsive across mobile, tablet, and desktop (4 slides).
+
+## Timeline slider under 1024px (2026-11-30)
+- ScrollTrigger pinning and scrub in TimelineSlider is restricted to `>= 1024px`. Below 1024px, the slider uses native horizontal scroll (`overflow-x-auto`) and in-view autoplay with pause on touch/hover, avoiding pin-spacer padding growth.
+
+## Hero scroll buttons (2026-11-30)
+- The arrow down button in all hero components points to the next section's anchor ID (`#<next-section>`) so clicking it scrolls smoothly down the current page rather than routing away.
+
+## InsightSlider / useScrubTrack under 1024px (2026-11-30)
+- `useScrubTrack` defaults `lgUp = true`, restricting ScrollTrigger pinning and scrub to `>= 1024px`. Below 1024px, card rows (InsightSlider and AwardSlider) use native horizontal touch scrolling (`overflow-x-auto`) without hijacking vertical scroll or creating pin-spacer padding.

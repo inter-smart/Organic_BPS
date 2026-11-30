@@ -68,7 +68,7 @@ export default function GlobeImpact({ data, pins, stats, title }) {
       <div className="relative z-10 mt-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0 lg:flex lg:h-full">
         <div className="container mx-auto px-4">
           <div className="relative lg:h-full">
-            <ul className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:pointer-events-auto lg:absolute lg:top-[14.7%] lg:-right-4 lg:bottom-[8%] lg:w-57.5 lg:grid-cols-1 lg:content-between lg:gap-0">
+            <ul className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:pointer-events-auto lg:absolute lg:top-[14.7%] lg:-right-4 lg:bottom-[8%] lg:w-57.5 lg:grid-cols-1 lg:content-evenly lg:gap-0">
               {stats?.map((stat, i) => {
                 const { value, suffix } = figure(stat.value);
                 return (
@@ -91,7 +91,7 @@ export default function GlobeImpact({ data, pins, stats, title }) {
                     <p className="font-inter text-4xl/none font-bold text-basecolor lg:mt-9 lg:text-stat/none">
                       <NumberTicker value={value} suffix={suffix} />
                     </p>
-                    <p className="font-inter text-sm/[1.6] font-medium text-white lowercase lg:mt-4 lg:text-lead/[1.6]">
+                    <p className="font-inter text-sm/[1.6] font-medium text-white lowercase lg:mt-4 lg:text-lead/[1.6] wrap-break-word">
                       {stat.title}
                     </p>
                   </Reveal>

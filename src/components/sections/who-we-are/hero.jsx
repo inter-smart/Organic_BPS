@@ -74,7 +74,7 @@ export default function Hero({ banner }) {
             <Reveal
               variant="up"
               delay={0.55}
-              className="mt-8 lg:mt-[calc(50*var(--u))]"
+              className="mt-8 lg:mt-[calc(50*var(--u))] w-fit"
               immediate
             >
               <dl className="flex w-full divide-x divide-white/30 border border-white/40 bg-black/10 py-4 backdrop-blur-[2px] lg:max-w-[659px] lg:py-[calc(33*var(--u))]">

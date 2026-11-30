@@ -8,7 +8,7 @@ const places = {
   top_left: {
     symbol: "lg:top-[calc(42*var(--u))] lg:left-[calc(134*var(--u))]",
     label:
-      "lg:top-[calc(55*var(--u))] lg:left-[calc(-6*var(--u))] lg:w-[calc(179*var(--u))]",
+      "lg:top-[calc(55*var(--u))] 3xl:left-[calc(-6*var(--u))] lg:left-[calc(-42*var(--u))] lg:w-[calc(179*var(--u))]",
   },
   top_right: {
     symbol: "lg:top-[calc(42*var(--u))] lg:left-[calc(578*var(--u))]",
@@ -63,14 +63,14 @@ export default function Importance({ data, benefits = [], title }) {
               delay={0.1}
               className="mt-8 rounded-[19px] bg-white px-6 py-6 shadow-[0_0_20px_rgba(0,0,0,0.25)] lg:mt-[calc(51*var(--u))] lg:max-w-[calc(746*var(--u))] lg:rounded-[calc(19*var(--u))] lg:px-[calc(38*var(--u))] lg:py-[calc(23*var(--u))]"
             >
-              <p className="text-lg font-medium text-basecolor25 lg:text-[clamp(16px,calc(25*var(--u)),25px)]/[1.44]">
+              <p className="text-lg font-medium text-basecolor25 lg:text-[clamp(16px,calc(25*var(--u)),25px)]/[1.44] wrap-break-word">
                 {intro}
               </p>
               <ul className="mt-3 lg:mt-[calc(18*var(--u))]">
                 {listItems(data?.note).map((q) => (
                   <li
                     key={q}
-                    className="text-lg/[1.44] font-bold text-basecolor25 lg:text-[clamp(16px,calc(25*var(--u)),25px)]/[1.44]"
+                    className="text-lg/[1.44] font-bold text-basecolor25 lg:text-[clamp(16px,calc(25*var(--u)),25px)]/[1.44] wrap-break-word"
                   >
                     {q}
                   </li>
@@ -150,7 +150,7 @@ export default function Importance({ data, benefits = [], title }) {
                   />
                 )}
 
-                <p className="mt-2 font-roboto text-lg sm:text-xl/[1.03] font-bold lg:mt-[calc(10*var(--u))] lg:w-[calc(144*var(--u))] lg:text-[clamp(18px,calc(34*var(--u)),34px)]/[1.03]">
+                <p className="mt-2 font-roboto text-lg sm:text-xl/[1.03] font-bold lg:mt-[calc(10*var(--u))] lg:w-[calc(144*var(--u))] lg:text-[clamp(18px,calc(34*var(--u)),34px)]/[1.03] wrap-break-word line-clamp-3">
                   {core?.title}
                 </p>
               </div>

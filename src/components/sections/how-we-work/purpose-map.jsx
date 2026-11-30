@@ -189,13 +189,13 @@ export default function PurposeMap({ data, items: pillars, logo }) {
             >
               <p
                 style={{ fontSize: cqw(27.77, W, 13), lineHeight: 1.617 }}
-                className="font-semibold whitespace-nowrap text-basecolor25"
+                className="font-semibold whitespace-nowrap text-basecolor25 line-clamp-1"
               >
                 {item.title}
               </p>
               <p
                 style={{ fontSize: cqw(20.48, W, 11), lineHeight: 1.29 }}
-                className="font-inter whitespace-pre-line text-basecolor9"
+                className="font-inter whitespace-pre-line text-basecolor9 line-clamp-2"
               >
                 {lines(item.description)}
               </p>

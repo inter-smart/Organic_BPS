@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { A11y, Grid } from "swiper/modules";
+import { A11y, Autoplay, Grid } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/grid";
@@ -28,17 +28,27 @@ function LogoCard({ logo }) {
 
 export default function PartnerLogoGrid({
   logos = [],
-  label="Organisations we work with",
+  label = "Organisations we work with",
   bleed = false,
   className,
 }) {
   const gridClassName = cn(
-    "w-full xl:hidden",
+    "w-full",
     bleed && "lg:w-[126.2%]",
     className,
   );
 
-
+  // Duplicate items if needed so multi-row Swiper has enough slides to loop smoothly
+  const items = useMemo(() => {
+    if (!logos || logos.length === 0) return [];
+    if (logos.length >= 18) return logos;
+    const repeatCount = Math.ceil(18 / logos.length);
+    const repeated = [];
+    for (let i = 0; i < repeatCount; i++) {
+      repeated.push(...logos);
+    }
+    return repeated;
+  }, [logos]);
 
   return (
     <Suspense
@@ -49,7 +59,7 @@ export default function PartnerLogoGrid({
           className={cn(gridClassName, "grid grid-cols-2 gap-3 sm:grid-cols-3")}
         >
           {logos.map((logo, i) => (
-            <LogoCard key={`${logo.id}-${i}`} logo={logo} />
+            <LogoCard key={`${logo.id || i}-${i}`} logo={logo} />
           ))}
         </div>
       }
@@ -58,8 +68,15 @@ export default function PartnerLogoGrid({
         aria-label={label}
         aria-roledescription="carousel"
         className={gridClassName}
-        modules={[A11y, Grid]}
+        modules={[A11y, Autoplay, Grid]}
         role="region"
+        loop={items.length > 3}
+        autoplay={{
+          delay: 2500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
+        speed={800}
         slidesPerGroup={1}
         slidesPerView={2}
         spaceBetween={12}
@@ -78,12 +95,14 @@ export default function PartnerLogoGrid({
               fill: "row",
               rows: 3,
             },
+            slidesPerGroup: 1,
             slidesPerView: 3,
+            spaceBetween: 16,
           },
         }}
       >
-        {logos.map((logo) => (
-          <SwiperSlide key={logo.id}>
+        {items.map((logo, i) => (
+          <SwiperSlide key={`${logo.id || "logo"}-${i}`}>
             <LogoCard logo={logo} />
           </SwiperSlide>
         ))}
