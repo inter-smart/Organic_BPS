@@ -18,7 +18,7 @@ export default function Hero({ data }) {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 pt-32 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,548px)] lg:items-center lg:gap-x-8 lg:pt-[calc(60*var(--u))] lg:pb-0 lg:pr-[calc(84*var(--u))]">
           <div>
             <Reveal variant="blur" duration={1.1} immediate>
-              <Heading as="h1" id="not-found-title" size="display" className="text-white lg:leading-[0.98] lg:tracking-[-0.03em]">
+              <Heading as="h1" id="not-found-title" size="banner" className="text-white lg:leading-[0.98] lg:tracking-[-0.03em]">
                 <RichLines lines={data?.title} />
               </Heading>
             </Reveal>
