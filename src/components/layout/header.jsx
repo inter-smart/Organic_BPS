@@ -6,12 +6,15 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import Button from "@/components/common/button";
 import MenuSheet from "@/components/layout/menu-sheet";
+import { usePathname } from "next/navigation";
 
 /** Site header — fixed to the top; transparent over the hero, solid once the page scrolls. Nav links show from xl; below that they live in the menu sheet. */
 export default function Header({ data }) {
   const [stuck, setStuck] = useState(false);
   const [visible, setVisible] = useState(true);
   const ref = useRef(null);
+
+  const path = usePathname();
 
   useEffect(() => {
     const el = ref.current;
@@ -131,6 +134,7 @@ export default function Header({ data }) {
               <Image
                 src="/images/organic-bps-logo.png"
                 alt={data?.logo?.alt ?? "Organic BPS"}
+                title={data?.logo?.alt ?? "Organic BPS"}
                 fill
                 loading="eager"
                 fetchPriority="high"
@@ -141,7 +145,8 @@ export default function Header({ data }) {
             <div className="absolute -top-0.5 right-0 w-2.5 lg:w-3">
               <Image
                 src="/images/registered-mark.svg"
-                alt=""
+                alt="Registered trademark"
+                title="Registered trademark"
                 width={10}
                 height={10}
                 className="size-full"
@@ -153,19 +158,33 @@ export default function Header({ data }) {
             aria-label="Main"
             className="mx-auto hidden items-center gap-10 xl:gap-15 whitespace-nowrap lg:flex"
           >
-            <span
-              aria-hidden="true"
-              className="-mr-6 xl:-mr-9 size-1.5 rounded-full bg-basecolor"
-            />
-            {data?.links?.map((link) => (
-              <Link
-                key={link?.id}
-                href={link?.href ?? "#"}
-                className="relative text-sm 2xl:text-lg font-medium text-white transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-basecolor after:transition-transform after:duration-500 hover:text-white/90 hover:after:scale-x-100"
-              >
-                {link?.label}
-              </Link>
-            ))}
+            {data?.links?.map((link) => {
+              let isActive = path === link.href;
+
+              return isActive ? (
+                <div key={link?.id} className="flex items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-basecolor"
+                  />
+                  <Link
+                    href={link?.href}
+                    aria-current="page"
+                    className="relative text-sm 2xl:text-lg font-medium text-white transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-basecolor after:transition-transform after:duration-500 hover:text-white/90 hover:after:scale-x-100"
+                  >
+                    {link?.label}
+                  </Link>
+                </div>
+              ) : (
+                <Link
+                  key={link?.id}
+                  href={link?.href}
+                  className="relative text-sm 2xl:text-lg font-medium text-white transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-basecolor after:transition-transform after:duration-500 hover:text-white/90 hover:after:scale-x-100"
+                >
+                  {link?.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-6">
