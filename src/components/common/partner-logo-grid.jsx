@@ -53,11 +53,7 @@ export default function PartnerLogoGrid({
     };
   }, []);
 
-  const gridClassName = cn(
-    "w-full",
-    bleed && "lg:w-[126.2%]",
-    className,
-  );
+  const gridClassName = cn("w-full", bleed && "lg:w-[126.2%]", className);
 
   // Group logos into fixed vertical columns so Swiper loops columns cleanly without JS Grid row-shuffling
   const columns = useMemo(() => {
@@ -85,7 +81,10 @@ export default function PartnerLogoGrid({
       <div
         role="region"
         aria-label={label}
-        className={cn(gridClassName, "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4")}
+        className={cn(
+          gridClassName,
+          "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4",
+        )}
       >
         {logos.map((logo, i) => (
           <LogoCard key={`${logo.id || i}-${i}`} logo={logo} />
