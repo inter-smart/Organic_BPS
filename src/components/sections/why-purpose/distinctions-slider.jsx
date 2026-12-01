@@ -11,7 +11,11 @@ const ctrl =
   "flex size-10 items-center justify-center rounded-full border border-basecolor16 bg-white text-basecolor7 transition-colors duration-300 hover:border-basecolor14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-basecolor3 motion-reduce:transition-none";
 
 export default function DistinctionsSlider({ items = [], label }) {
-  const [viewportRef, embla] = useEmblaCarousel({ loop: true, align: "start" });
+  const [viewportRef, embla] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
   const [selected, setSelected] = useState(0);
   const [snaps, setSnaps] = useState(0);
 
@@ -29,7 +33,13 @@ export default function DistinctionsSlider({ items = [], label }) {
   }, [embla]);
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={label}>
+    <Reveal
+      variant="up"
+      once
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+    >
       <div
         ref={viewportRef}
         tabIndex={0}
@@ -41,17 +51,12 @@ export default function DistinctionsSlider({ items = [], label }) {
       >
         <ul className="mt-12 -ml-4 flex touch-pan-y lg:mt-[calc(88*var(--u))] lg:-ml-[calc(38.8*var(--u))]">
           {items.map((item, i) => (
-            <Reveal
-              key={item.id}
-              as="li"
-              variant="up"
-              delay={0.1 * i}
+            <li
+              key={item.id ?? i}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${items.length}`}
-              className={cn(
-                "min-w-0 shrink-0 flex-[0_0_50%] pl-4 lg:flex-[0_0_25%] lg:pl-[calc(38.8*var(--u))]",
-              )}
+              className="min-w-0 shrink-0 flex-[0_0_50%] pl-4 lg:flex-[0_0_25%] lg:pl-[calc(38.8*var(--u))]"
             >
               <div
                 className={cn(
@@ -84,7 +89,7 @@ export default function DistinctionsSlider({ items = [], label }) {
                   {item.description}
                 </p>
               </div>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>
@@ -129,6 +134,6 @@ export default function DistinctionsSlider({ items = [], label }) {
           </button>
         </div>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

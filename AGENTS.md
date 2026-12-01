@@ -28,3 +28,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## InsightSlider / useScrubTrack under 1024px (2026-11-30)
 - `useScrubTrack` defaults `lgUp = true`, restricting ScrollTrigger pinning and scrub to `>= 1024px`. Below 1024px, card rows (InsightSlider and AwardSlider) use native horizontal touch scrolling (`overflow-x-auto`) without hijacking vertical scroll or creating pin-spacer padding.
+
+## Contact locations slider (2026-12-01)
+- Contact `Locations` section renders offices in a responsive `LocationsSlider` Swiper (`slidesPerView: 1` on mobile, `2` from `sm:` upward) with prev/next and dot controls shown when `snapGrid.length > 1`.
+
+## Why Purpose diagram lines (2026-12-01)
+- In `why-purpose/importance.jsx`, connector lines and dots are rendered dynamically per active corner position (`top_left`, `top_right`, `bottom_left`, `bottom_right`) rather than a static 4-line SVG, so disabled or missing positions show no stray line or dot.
+
+## Corporate Statements slider (2026-12-01)
+- In `why-purpose/distinctions-slider.jsx`, `Reveal` wraps the outer carousel container (`once`) rather than individual Embla `<li>` slides so `loop: true` wrap-around transforms never conflict with `[data-reveal]` transitions.
