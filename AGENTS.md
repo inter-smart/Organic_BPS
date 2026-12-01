@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep the Swiper in its default snap mode; do not enable FreeMode.
 
 ## Partner logo grid slider (2026-11-30)
-- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module). Enough slides are provided to support multi-row looping.
+- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module) by grouping cards into fixed vertical columns (1/2/3 rows per breakpoint) rather than Swiper's `Grid` module, preventing DOM reordering/row shuffling during swipe loops.
 
 ## Framework steps slider (2026-11-30)
 - FrameworkSteps in methodology section (how-we-work) uses Swiper slider instead of a static grid, responsive across mobile, tablet, and desktop (4 slides).
