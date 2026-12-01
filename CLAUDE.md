@@ -185,7 +185,7 @@ Follow these in new builds; they replace the older behaviour described above whe
 - Keep API calling simple, server side too: one shared `request`, no extra layers or helper files. Route handlers only call `apiGet`/`apiPost` and return the result (the backend validates).
 
 ## Partner logo grid slider (2026-11-30)
-- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module). Enough slides are duplicated if needed to support multi-row continuous looping.
+- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module) by grouping cards into fixed vertical columns (1/2/3 rows per breakpoint) rather than Swiper's `Grid` module, preventing DOM reordering/row shuffling during swipe loops.
 
 ## Framework steps slider (2026-11-30)
 - FrameworkSteps in methodology section (how-we-work) uses Swiper slider instead of a static grid, responsive across mobile, tablet, and desktop (4 slides).
