@@ -132,7 +132,13 @@ export default function Greenstorm({ data, title }) {
             </dl>
             {button.href ? (
               <Reveal variant="up" delay={0.2} className="mt-8 lg:mt-0">
-                <Button href={button.href}>{button.label}</Button>
+                <Button
+                  href={button.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {button.label}
+                </Button>
               </Reveal>
             ) : null}
           </div>

@@ -58,7 +58,12 @@ export default function Founder({ data, title }) {
               </Reveal>
               {button.href ? (
                 <Reveal variant="up" delay={0.4} className="mt-7 lg:mt-11">
-                  <Button href={button.href} variant="dark">
+                  <Button
+                    href={button.href}
+                    variant="dark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {button.label}
                   </Button>
                 </Reveal>

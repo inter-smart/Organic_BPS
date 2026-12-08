@@ -2,7 +2,12 @@ import { siteUrl } from "@/data/seo";
 import { metadataFromTags } from "@/lib/meta-tags";
 
 const SITE_NAME = "Organic BPS";
-const DEFAULT_IMAGE = "/images/organic-bps-logo.png";
+const DEFAULT_IMAGE = {
+  url: "/images/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Organic BPS",
+};
 
 // CMS fields live under different keys per endpoint; this reads the shared shape
 export function cmsMeta(source) {
