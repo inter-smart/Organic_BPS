@@ -26,15 +26,20 @@ export default function Hero({ banner, title }) {
         start="top top"
         end="bottom top"
       >
-        <Image
-          src={banner?.banner}
-          alt={banner?.banner_alt_text ?? ""}
-          title={banner?.banner_alt_text ?? ""}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center] lg:object-center"
-        />
+        <picture>
+          {banner?.banner_mobile && (
+            <source media="(max-width: 1023px)" srcSet={banner.banner_mobile} />
+          )}
+          <Image
+            src={banner?.banner}
+            alt={banner?.banner_alt_text || "Why Purpose banner"}
+            title={banner?.banner_alt_text || "Why Purpose banner"}
+            fill
+            priority
+            sizes="100vw"
+            className="size-full object-cover object-[72%_center] lg:object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-linear-to-t from-basecolor4/70 via-basecolor4/25 via-45% to-basecolor4/35" />
       </Parallax>
 

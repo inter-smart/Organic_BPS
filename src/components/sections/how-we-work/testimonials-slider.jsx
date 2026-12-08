@@ -30,7 +30,6 @@ export default function TestimonialsSlider({ items = [], labels }) {
     return () => embla.off("select", sync).off("reInit", sync);
   }, [embla]);
 
-
   return (
     <Reveal
       variant="up"
@@ -65,7 +64,7 @@ export default function TestimonialsSlider({ items = [], labels }) {
       </div>
 
       {snaps > 1 ? (
-        <div className="mt-4 flex items-center justify-center gap-3 lg:justify-start">
+        <div className="mt-4 flex items-center justify-center gap-3 ">
           <button
             type="button"
             aria-label={labels?.prev}

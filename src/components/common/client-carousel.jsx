@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 /*
@@ -50,6 +50,7 @@ export default function ClientCarousel({
   const [hovered, setHovered] = useState(false);
   const [cw, setCw] = useState(348);
   const stageRef = useRef(null);
+  const inView = useInView(stageRef);
 
   const go = useCallback(
     (dir) => setActive((i) => (i + dir + count) % count),
@@ -67,10 +68,10 @@ export default function ClientCarousel({
   }, [count]);
 
   useEffect(() => {
-    if (!autoplay || reduce || hovered || count < 2) return;
+    if (!autoplay || reduce || hovered || !inView || count < 2) return;
     const t = setInterval(() => go(1), autoplay);
     return () => clearInterval(t);
-  }, [autoplay, reduce, hovered, count, go]);
+  }, [autoplay, reduce, hovered, inView, count, go]);
 
   const k = cw / BASE_W;
 
@@ -115,7 +116,7 @@ export default function ClientCarousel({
                 key={i}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${(i % total) + 1} of ${total}: ${item?.image_alt_tag}`}
+                aria-label={`${(i % total) + 1} of ${total}: ${item?.image_alt_tag || "Client logo"}`}
                 aria-hidden={far || copy || undefined}
                 className="absolute top-1/2 left-1/2 h-[76%] w-[min(52vw,348px)] -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d] sm:w-[min(40vw,348px)] lg:w-[min(calc(348*var(--u)),18.2vw)]"
                 style={{
@@ -140,8 +141,8 @@ export default function ClientCarousel({
                   <div className="relative h-1/2 w-[68%]">
                     <Image
                       src={item?.image}
-                      alt={copy ? "" : (item?.image_alt_tag ?? "")}
-                      title={copy ? "" : (item?.image_alt_tag ?? "")}
+                      alt={item?.image_alt_tag || "Client logo"}
+                      title={item?.image_alt_tag || "Client logo"}
                       fill
                       sizes="(min-width: 1200px) 18vw, 50vw"
                       className="object-contain"

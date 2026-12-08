@@ -25,15 +25,23 @@ export default function Hero({ data }) {
         start="top top"
         end="bottom top"
       >
-        <Image
-          src={data?.image?.src}
-          alt={data?.image?.alt ?? ""}
-          title={data?.image?.alt ?? ""}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[60%_center] lg:object-center"
-        />
+        <picture>
+          {data?.image?.mobileSrc && (
+            <source
+              media="(max-width: 1023px)"
+              srcSet={data.image.mobileSrc}
+            />
+          )}
+          <Image
+            src={data?.image?.src}
+            alt={data?.image?.alt || "Blog banner"}
+            title={data?.image?.alt || "Blog banner"}
+            fill
+            priority
+            sizes="100vw"
+            className="size-full object-cover object-[60%_center] lg:object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-0 bg-linear-to-b from-transparent from-35% to-black/78" />
         <div className="absolute inset-0 bg-linear-to-b from-black/50 to-transparent" />

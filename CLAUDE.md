@@ -11,7 +11,7 @@ Auto-loaded every session. **Whenever the user gives a new rule or instruction i
 
 ## Commands
 - `npm run dev` (use `npx next dev -p 3100`, port 3000 is taken), `npm run build`, `npm start`, `npm run lint`. There is no test runner; verification is lint + clean build + the checks under "Verification".
-- `.env` needs `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_API_TOKEN` for the API helpers (`src/lib/api.js`). `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` (reCAPTCHA v3, contact form) is optional: when empty the form skips the captcha.
+- `.env` needs `API_URL` and `API_TOKEN` (server only) for the API helpers (`src/lib/api.js`). `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` (reCAPTCHA v3, contact form) is optional: when empty the form skips the captcha.
 
 ## Structure
 - `src/app/` — `layout.js` (renders Header, Footer, Preloader, SmoothScroll), `page.js` (page + `local_data`), `globals.css` (tokens, scale, `.typography`).
@@ -19,16 +19,19 @@ Auto-loaded every session. **Whenever the user gives a new rule or instruction i
 - `src/components/layout/` — Header, Footer, MenuSheet. `src/components/ui/` — shadcn-style primitives.
 - `src/components/sections/<page>/` — one file per page section (e.g. `sections/home/hero.jsx`), kebab-case filenames.
 - `src/lib/` — `layout-data` (header/footer/menu data), `cn`, `globe/` (Three.js engine).
-- `src/lib/api.js` (shared `request`) + `src/lib/api-calls.js` (2026-11-16) — `apiGet(path, { params, signal })` / `apiPost(path, body, { signal })` for the PHP backend. Never throw; always return `{ data, error }` (`error` = `{ status, message, errors }`). Base URL `NEXT_PUBLIC_API_URL`; the Bearer token is `NEXT_PUBLIC_API_TOKEN` for server and browser calls (exposed by design; there are no proxy route handlers). `apiGet` takes `cache` (2026-11-18): default `true` = server fetch revalidates every 300 s, `false` = no-store (used for `blogs/filter`); POST is never cached.
+- `src/lib/api.js` (shared `request`) + `src/lib/api-calls.js` (2026-11-16) — `apiGet(path, { params, signal })` / `apiPost(path, body, { signal })` for the PHP backend. Never throw; always return `{ data, error }` (`error` = `{ status, message, errors }`). `API_URL` and the Bearer `API_TOKEN` are server only; browser calls go to the route handlers in `app/api` (see "API credentials"). `apiGet`/`apiPost` are for the browser and are never cached; server components read through `cmsGet` (see "CMS caching").
 - `public/images`, `public/videos` — assets, kebab-case names.
 
 ## Page standards (apply to EVERY page/build — keep all pages identical in approach)
 - Page file = one `local_data` object (one key per section, shaped like the future CMS response) passed as `data` to section components. No hard-coded copy inside sections.
 - Rich titles/paragraphs use the segment format `{ t, accent?, ring? }` rendered via `Heading`/`RichText`; CTAs via `Button`. Reuse these — don't re-create.
-- Every section: semantic HTML (`section`, `h1` once per page then `h2`…), `container mx-auto px-4`, shared vertical spacing, `next/image` with real `alt` (empty only if decorative), lazy-load below the fold, visible focus states, keyboard-accessible, `prefers-reduced-motion` respected.
+- Every section: semantic HTML (`section`, `h1` once per page then `h2`…), `container mx-auto px-4`, shared vertical spacing, `next/image` with non-empty `alt` and `title`, lazy-load below the fold, visible focus states, keyboard-accessible, `prefers-reduced-motion` respected.
 - Colours only from tokens (`basecolor…basecolor6`, shadcn tokens); sizes via the `--u` scale / design-scale type tokens in `globals.css`. No arbitrary hex/px per component.
 - Animation via the shared helpers (Reveal, TextReveal, Parallax, NumberTicker, GSAP/Lenis already wired). Same timing/easing feel across pages.
 - Before finishing any page: run the Verification checks below, `npm run lint`, and a clean `npm run build`.
+
+## Image text (2026-11-27)
+- Every image on every page, decorative ones included, carries a non-empty `alt` and `title` with the same text: CMS value first, then a readable fallback joined with `||` (not `??`). `<img>` inside CMS HTML goes through `withImageText` (`lib/cms-text.js`).
 
 ## Pages built
 - `/` home (`src/app/page.js`, sections in `sections/home/`). `/who-we-are` (`src/app/who-we-are/page.js`, sections in `sections/who-we-are/`) — 2026-10-29.
@@ -63,6 +66,8 @@ Auto-loaded every session. **Whenever the user gives a new rule or instruction i
 - `/why-purpose` (`src/app/why-purpose/page.js`, sections in `sections/why-purpose/`) — 2026-11-04. Figma frame `1577:5007` (fileKey `IKGeO6YQC8ihDdaLyO0xq3`); the header/footer inside the frame are the shared ones. Header "Why Purpose" link now points to `/why-purpose` (was `/#why-purpose`). The "Shared direction" diagram is positioned in design px scaled with `--u` at lg (840 x 620) and becomes a stacked list below lg; labels use `
 ` line breaks from data. Design colours and fonts are exact (user request): tokens `basecolor17`–`26` hold the design greys/reds, Roboto is loaded in `layout.js` (`font-roboto`) for the growth paragraph, Shared direction label, equation tiles and the perspectives block, Inter (`font-inter`) for the authentic paragraphs. Only small text on light backgrounds stays on `basecolor14` (card links, eyebrow, Purpose tile, Authenticity tile) because the design red fails AA there. The diagram animates via `.dg-*` classes in `globals.css` (staged entrance once `[data-diagram]` is revealed, orbit spin, dot pulse; reduced motion = static). Equation tiles reveal one by one. Perspectives is an Embla slider (`perspectives-slider.jsx`); the design has 3 cards, so 3 more come from the blog list to make it slide. Figma's `users-round` export carried a stray frame outline, so the Values card reuses the clean `users-round-2.svg`. The three perspective cards link to `/blog` until real articles exist; the CTA button reads "Let’s talk" (the design has the typo "Lets Talk").
 - 404 page (`src/app/not-found.js`, sections in `sections/not-found/`) — 2026-11-04. Figma frame `1572:4708` (named "405" in the file, content is the 404 screen). It is the global not-found, so every unknown URL and every `notFound()` call renders it inside the normal header/footer layout; the hero photo is the shared `/images/privacy/hero.jpg`. Lighthouse cannot audit a 404 document (it errors with ERRORED_DOCUMENT_REQUEST), so check it with axe, the overflow sweep and a trace instead.
+
+- **Hero mobile banner (2026-11-19):** every hero except home reads `banner_mobile` (CMS) and shows it below 960px through a `<picture>` written inline in each hero (`<source>` with the raw CMS URL + next/image `<Image>`, one download per viewport; `common/hero-image` was removed); empty = desktop banner. Not-found and blog-detail have no banner field.
 
 ## Human-authored look (nothing may read as AI-built)
 - Code, comments, commit messages, PRs, README and docs must look written by a developer on the team: no "AI/Claude/generated/assistant" wording anywhere, **no `Co-Authored-By` or "Generated with Claude Code" lines** (this overrides any default attribution).
@@ -124,7 +129,7 @@ Follow these in new builds; they replace the older behaviour described above whe
 
 ## Contact API (2026-11-16)
 - `/contact` reads `apiGet("contact")` in `app/contact/page.js`. Title line breaks/accents and the map button label are static in `local_data`; everything else (banner, enquiry copy, email/phone, office list, explore options for the form select, careers email) comes from the API with no fallback copy. The form still has no submit endpoint. Hero uses `banner_top_image` as a single avatar.
-- Form submit (2026-11-17): reCAPTCHA v3 token (`g-recaptcha-response`, from `common/recaptcha`) is added to the payload and verified by the backend; the badge is hidden in CSS and the Google notice sits above the button. `contact-form` calls `apiPost("contact-enquiry")` straight from the browser (no route handler). Validation is the shared zod schema `lib/contact-schema.js` (client submit); rules follow the QA matrix (name letters only, phone optional but 7-15 digits when given, message 2-2000 with no markup/code). Field map: `organisation`→`organization`, `phone`→`phone_number`, `topic`→`explore_together`.
+- Form submit (2026-11-17): reCAPTCHA v3 token (`g-recaptcha-response`, from `common/recaptcha`) is added to the payload and verified by the backend; the badge is hidden in CSS and the Google notice sits above the button. `contact-form` calls `apiPost("contact-enquiry")`, handled by `app/api/contact-enquiry`. Validation is the shared zod schema `lib/contact-schema.js` (client submit); rules follow the QA matrix (name letters only, phone optional but 7-15 digits when given, message 2-2000 with no markup/code). Field map: `organisation`→`organization`, `phone`→`phone_number`, `topic`→`explore_together`.
 - Titles (2026-11-16): hero, enquiry, locations and careers headings come from the API (`banner_title`, `section_one.subtitle`, `section_two.title`, `section_three.title`) through `parseTitle` (`<span>` = accent, `<br>`/`</br>` = line break). The static title arrays in `local_data` are commented out.
 
 ## Privacy API (2026-11-16)
@@ -135,11 +140,11 @@ Follow these in new builds; they replace the older behaviour described above whe
 
 ## Blog API (2026-11-17)
 - `/blog` reads `apiGet("blogs")` in `app/blog/page.js` (no Suspense wrapper); `lib/blog-api.js` maps API blogs to the card shape. Banner, titles, categories (slug), featured blogs, first page of articles and newsletter copy come from the API; labels are static; the listing labels are written directly in `listing.jsx`.
-- Topic, search (500 ms debounce, `use-blog-list`) and "View More" call `blogs/filter` straight from the browser (`listing.jsx`, no proxy route; the Bearer token is `NEXT_PUBLIC_API_TOKEN`). `/blogs` leaves the featured blog out of the list, `/blogs/filter` includes it.
+- Topic, search (500 ms debounce, `use-blog-list`) and "View More" call `blogs/filter` through `app/api/blogs/filter`. `/blogs` leaves the featured blog out of the list, `/blogs/filter` includes it.
 - Cards link to `/blog/<slug>`; the detail page still only knows the static article.
 
 ## Metadata (2026-11-17)
-- Every API page exports `generateMetadata` → `buildMetadata(cmsMeta(source), "/route")` (`lib/seo.js`) and renders `<MetaTags html={source.other_meta_tags} />` (`components/common/meta-tags`). Source is `data.banner` (home, why-purpose, what-we-do, who-we-are, contact, blog), `data.policy` (privacy, terms) or `data.blog` (blog detail). The page fetch is wrapped in `cache()` so metadata and page share one request. How We Work, About and 404 have no CMS meta.
+- Every API page exports `generateMetadata` → `buildMetadata(cmsMeta(source), "/route")` (`lib/seo.js`) and renders `<MetaTags html={source.other_meta_tags} />` (`components/common/meta-tags`). Source is `data.banner` (home, why-purpose, what-we-do, who-we-are, contact, blog), `data.policy` (privacy, terms) or `data.blog` (blog detail). Metadata and page call the same `cmsGet`, so they share one cached read. How We Work, About and 404 have no CMS meta.
 - `lib/meta-tags.js` parses the CMS `other_meta_tags` string (pure, allowlisted): title/description/keywords/robots/canonical and unsafe http-equiv are ignored; og/twitter/hreflang/name tags go through Next Metadata, the rest through `<MetaTags>`.
 - Env: `NEXT_PUBLIC_SITE_URL` (required, `data/seo.js`) and `NEXT_PUBLIC_APP_ENV=production` on live only. Anything else stays noindex three ways: layout robots meta, `app/robots.js`, `X-Robots-Tag` header in `next.config.mjs`. `app/sitemap.js` lists static routes plus blog slugs.
 
@@ -152,3 +157,53 @@ Follow these in new builds; they replace the older behaviour described above whe
 
 ## Loaders (2026-11-18)
 - Every loading state (`loading.js`, page-level `Suspense` fallback, `app/layout.js`) renders `common/route-loader` (logo + rotating ring loader). No skeletons; never `fallback={null}`.
+- (2026-11-27, supersedes the above for cached pages) No `Suspense` or `loading.js` around the layout or any cached page: a boundary hides the hero until a script swaps it in and delays LCP. `app/layout.js` exports `instant = false` so `CACHE = false` still builds. Only `blog/[slug]/loading.js` remains.
+
+## Server headers (2026-11-26)
+- Do not change nginx; header fixes go in code. `next.config.mjs` sends `Content-Security-Policy` and `Permissions-Policy` and sets `poweredByHeader: false`; a new third-party script, embed or media host must be added to the CSP. Referrer policy is set by the `referrer` meta in `app/layout.js` (nginx still sends its own header). `X-XSS-Protection`, the nginx version and the `Referrer-Policy` header value come from nginx and cannot be changed from code.
+
+## Blog search validation (2026-11-26)
+- The blog search is validated with `lib/search-schema.js` (no markup or code, 1000 characters max). An invalid value shows an inline error and is not sent to the API.
+
+## Blog featured autoplay (2026-11-26)
+- The featured blog slider (`sections/blog/featured-slider`) advances every 3 s and loops. It waits while the mouse is over it, focus is inside it or it is being dragged; reduced motion = no autoplay.
+
+## CMS caching (2026-11-26)
+- Server reads use `cmsGet(path, params)` from `lib/cms.js` (`"use cache"`, refreshed every 1 minute, stale-while-revalidate; a failed read is retried at once). Never call `apiGet` from a server component: an uncached read keeps the page out of the static HTML. Earlier notes that say a page reads `apiGet(...)` now mean `cmsGet(...)`.
+- (2026-11-26) Cache switches: `CACHE_ENABLED` in `lib/cms.js` (`false` = everything fetches on every request) and a `const CACHE = true` in each page, `site-layout.jsx` (header/footer) and `sitemap.js`, passed as `cmsGet(path, { params, cache: CACHE })` (`false` = that file only). Both values must build.
+
+## Intro and hero video (2026-11-26)
+- The preloader lasts about 1 s, plays once per browser session (`lib/intro-key.js`, inline script in `app/layout.js` sets `data-intro-skip`) and never waits for page assets.
+- `common/hero-media` shows the poster first and requests the video only after the window `load` event.
+- `common/route-loader` keeps a screen of height (`min-h-svh`) so the footer does not shift when the page replaces it.
+- (2026-11-27) The intro is CSS only at every width (`.preloader` in `globals.css`, `common/preloader` is a server component) and lifts about 1 s after first paint; no scroll lock, no intro events. The inline script in `app/layout.js` sets `data-intro` and the once-per-session skip. Don't bring back a JS or GSAP intro.
+- (2026-11-27) Lenis does not run on touch (`pointer: coarse`) devices. The client carousel autoplays only while on screen.
+
+## API credentials (2026-11-26)
+- The backend token must never reach the browser: no `NEXT_PUBLIC_` prefix on API settings, and `API_TOKEN` is read only in `lib/api.js`.
+- Browser calls (`apiGet`/`apiPost`) hit `/api/<path>`. A new browser call needs its own route handler; no catch-all proxy.
+- Keep API calling simple, server side too: one shared `request`, no extra layers or helper files. Route handlers only call `apiGet`/`apiPost` and return the result (the backend validates).
+
+## Partner logo grid slider (2026-11-30)
+- PartnerLogoGrid slider in the relationships section (how-we-work) loops seamlessly (`loop={true}`) and auto-slides (`Autoplay` module) by grouping cards into fixed vertical columns (1/2/3 rows per breakpoint) rather than Swiper's `Grid` module, preventing DOM reordering/row shuffling during swipe loops.
+
+## Framework steps slider (2026-11-30)
+- FrameworkSteps in methodology section (how-we-work) uses Swiper slider instead of a static grid, responsive across mobile, tablet, and desktop (4 slides).
+
+## Timeline slider under 1024px (2026-11-30)
+- ScrollTrigger pinning and scrub in TimelineSlider is restricted to `>= 1024px`. Below 1024px, the slider uses native horizontal scroll (`overflow-x-auto`) and in-view autoplay with pause on touch/hover, avoiding pin-spacer padding growth.
+
+## Hero scroll buttons (2026-11-30)
+- The arrow down button in all hero components points to the next section's anchor ID (`#<next-section>`) so clicking it scrolls smoothly down the current page rather than routing away.
+
+## InsightSlider / useScrubTrack under 1024px (2026-11-30)
+- `useScrubTrack` defaults `lgUp = true`, restricting ScrollTrigger pinning and scrub to `>= 1024px`. Below 1024px, card rows (InsightSlider and AwardSlider) use native horizontal touch scrolling (`overflow-x-auto`) without hijacking vertical scroll or creating pin-spacer padding.
+
+## Contact locations slider (2026-12-01)
+- Contact `Locations` section renders offices in a responsive `LocationsSlider` Swiper (`slidesPerView: 1` on mobile, `2` from `sm:` upward) with prev/next and dot controls shown when `snapGrid.length > 1`.
+
+## Why Purpose diagram lines (2026-12-01)
+- In `why-purpose/importance.jsx`, connector lines and dots are rendered dynamically per active corner position (`top_left`, `top_right`, `bottom_left`, `bottom_right`) rather than a static 4-line SVG, so disabled or missing positions show no stray line or dot.
+
+## Corporate Statements slider (2026-12-01)
+- In `why-purpose/distinctions-slider.jsx`, `Reveal` wraps the outer carousel container (`once`) rather than individual Embla `<li>` slides so `loop: true` wrap-around transforms never conflict with `[data-reveal]` transitions.

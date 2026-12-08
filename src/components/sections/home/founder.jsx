@@ -58,7 +58,12 @@ export default function Founder({ data, title }) {
               </Reveal>
               {button.href ? (
                 <Reveal variant="up" delay={0.4} className="mt-7 lg:mt-11">
-                  <Button href={button.href} variant="dark">
+                  <Button
+                    href={button.href}
+                    variant="dark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {button.label}
                   </Button>
                 </Reveal>
@@ -84,8 +89,8 @@ export default function Founder({ data, title }) {
           {data.image ? (
             <Image
               src={data.image}
-              alt={text(data.title)}
-              title={text(data.title)}
+              alt={text(data.title) || "Our founder"}
+              title={text(data.title) || "Our founder"}
               fill
               sizes="(min-width: 1280px) 57vw, 100vw"
               className="object-contain object-bottom"

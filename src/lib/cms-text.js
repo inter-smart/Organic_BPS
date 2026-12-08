@@ -1,5 +1,5 @@
-const API_HOST = process.env.NEXT_PUBLIC_API_URL
-  ? new URL(process.env.NEXT_PUBLIC_API_URL).host
+const API_HOST = process.env.API_URL
+  ? new URL(process.env.API_URL).host
   : "";
 
 const entities = {
@@ -10,19 +10,55 @@ const entities = {
   "&rsquo;": "’",
   "&ldquo;": "“",
   "&rdquo;": "”",
+  "&lsquo;": "‘",
+  "&mdash;": "—",
+  "&ndash;": "–",
+  "&hellip;": "…",
   "&lt;": "<",
   "&gt;": ">",
 };
+
+const decode = (value) =>
+  value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*);/gi, (m, code) => {
+    if (code[0] !== "#") return entities[m] ?? m;
+    const point =
+      code[1].toLowerCase() === "x"
+        ? parseInt(code.slice(2), 16)
+        : parseInt(code.slice(1), 10);
+    return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : m;
+  });
 
 const blocks = (html) => html?.match(/<p[\s\S]*?<\/p>/g) ?? [];
 
 export function text(html) {
   if (!html) return "";
-  return html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&[a-z#0-9]+;/gi, (m) => entities[m] ?? m)
+  return decode(html.replace(/<[^>]*>/g, ""))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const imageTag = /<img\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+const attribute = /([^\s=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+
+const escapeAttribute = (value) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+// Editor images often arrive without alt or title text.
+export function withImageText(html, fallback) {
+  return (html ?? "").replace(imageTag, (_, source) => {
+    const attrs = new Map(
+      [...source.matchAll(attribute)].map(([, name, a, b, c]) => [
+        name.toLowerCase(),
+        (a ?? b ?? c ?? "").replace(/"/g, "&quot;"),
+      ]),
+    );
+    const alt = attrs.get("alt")?.trim();
+    const title = attrs.get("title")?.trim();
+    const spare = alt || title || escapeAttribute(fallback ?? "");
+    attrs.set("alt", alt || spare);
+    attrs.set("title", title || spare);
+    return `<img ${[...attrs].map(([name, value]) => `${name}="${value}"`).join(" ")}>`;
+  });
 }
 
 // One plain string per <p>.
@@ -73,10 +109,7 @@ export function emphasisSegments(html) {
   if (!first) return [];
   const segs = [...first.matchAll(/<span([^>]*)>([\s\S]*?)<\/span>/g)]
     .map(([, attrs, inner]) => {
-      const t = inner
-        .replace(/<[^>]*>/g, "")
-        .replace(/&[a-z#0-9]+;/gi, (m) => entities[m] ?? m)
-        .replace(/\s+/g, " ");
+      const t = decode(inner.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ");
       const classes = (/class="([^"]*)"/.exec(attrs)?.[1] ?? "")
         .split(/\s+/)
         .filter((c) => emphasis.includes(c))

@@ -1,5 +1,3 @@
-import RouteLoader from "@/components/common/route-loader";
-import { Suspense, cache } from "react";
 import Clients from "@/components/sections/home/client-logos";
 import Greenstorm from "@/components/sections/home/greenstorm";
 import Hero from "@/components/sections/home/hero";
@@ -10,17 +8,18 @@ import TeamGallery from "@/components/sections/home/team-gallery";
 import PurposeInsights from "@/components/sections/home/purpose-insights";
 import PurposeActivation from "@/components/sections/home/purpose-activation";
 import MetaTags from "@/components/common/meta-tags";
-import { apiGet } from "@/lib/api-calls";
+import { cmsGet } from "@/lib/cms";
 import { buildMetadata, cmsMeta } from "@/lib/seo";
 
-const getHome = cache(() => apiGet("home"));
+// const CACHE = false;
+const getHome = () => cmsGet("home");
 
 export async function generateMetadata() {
   const { data } = await getHome();
   return buildMetadata(cmsMeta(data?.banner), "/");
 }
 
-async function HomeContent() {
+export default async function HomePage() {
   const { data } = await getHome();
   if (!data) return null;
 
@@ -85,13 +84,5 @@ async function HomeContent() {
         />
       )}
     </main>
-  );
-}
-
-export default function page() {
-  return (
-    <Suspense fallback={<RouteLoader />}>
-      <HomeContent />
-    </Suspense>
   );
 }

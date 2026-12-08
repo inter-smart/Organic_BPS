@@ -126,7 +126,7 @@ export default function Newsletter({ data }) {
                   disabled={submitting}
                   className="flex shrink-0 items-center gap-2.5 rounded-full bg-basecolor7 px-5 py-3 text-xs font-semibold text-white transition-colors duration-300 hover:bg-basecolor2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-basecolor3 disabled:opacity-70 motion-reduce:transition-none lg:px-[calc(20*var(--u))] lg:py-[calc(13*var(--u))] lg:text-[clamp(12px,calc(13*var(--u)),13px)]"
                 >
-                  {newsletter.form.submit}
+                  {submitting? newsletter.form.submitting: newsletter.form.submit}
                   <Image
                     src="/images/blog/subscribe-arrow.svg"
                     alt="Subscribe"
@@ -147,7 +147,7 @@ export default function Newsletter({ data }) {
                 {error}
               </p>
             ) : null}
-            <Recaptcha className="mt-4 text-xs text-white opacity-70 2xl:text-sm" />
+            <Recaptcha />
             <p className="mt-5 text-sm/[1.4] text-white lg:mt-[calc(22*var(--u))] lg:text-[clamp(13px,calc(18*var(--u)),18px)] 3xl:text-lg opacity-70">
               {before}
               {after !== undefined ? (

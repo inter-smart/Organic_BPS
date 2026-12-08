@@ -1,17 +1,18 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-export const REVALIDATE_SECONDS = 300;
+// Neither variable may get a NEXT_PUBLIC_ prefix. Both are empty in the browser,
+// which calls the handlers in app/api; they add the token on the server.
+const BASE_URL = process.env.API_URL || "/api";
 
 // Every call returns { data, error } and never throws.
 export async function request(
   path,
-  { method = "GET", params, body, signal, cache },
+  { method = "GET", params, body, signal },
 ) {
   let url = `${BASE_URL}/${path}`;
   if (params) url += `?${new URLSearchParams(params)}`;
 
   const headers = { Accept: "application/json" };
 
-  const token = process.env.NEXT_PUBLIC_API_TOKEN;
+  const token = process.env.API_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let payload;
@@ -23,18 +24,12 @@ export async function request(
   }
 
   try {
-    const cacheOptions =
-      method !== "GET"
-        ? {}
-        : cache === false
-          ? { cache: "no-store" }
-          : { next: { revalidate: REVALIDATE_SECONDS } };
     const res = await fetch(url, {
       method,
       headers,
       body: payload,
       signal,
-      ...cacheOptions,
+      ...(method === "GET" && { cache: "no-store" }),
     });
     const json = await res.json().catch(() => null);
 

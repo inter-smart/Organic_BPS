@@ -1,22 +1,22 @@
-import RouteLoader from "@/components/common/route-loader";
-import { Suspense, cache } from "react";
 import Cta from "@/components/sections/privacy/cta";
 import Hero from "@/components/sections/privacy/hero";
 import Policy from "@/components/sections/privacy/policy";
 import MetaTags from "@/components/common/meta-tags";
-import { apiGet } from "@/lib/api-calls";
+import { cmsGet } from "@/lib/cms";
 import { buildMetadata, cmsMeta } from "@/lib/seo";
-import { paragraphs, slug, text } from "@/lib/cms-text";
+import { paragraphs, slug, text, withImageText } from "@/lib/cms-text";
 import { titleLines } from "@/lib/utils";
 
-const getTerms = cache(() => apiGet("policies/terms-and-conditions"));
+// const CACHE = false;
+const getTerms = () =>
+  cmsGet("policies/terms-and-conditions");
 
 export async function generateMetadata() {
   const { data } = await getTerms();
   return buildMetadata(cmsMeta(data?.policy), "/terms-and-conditions");
 }
 
-async function PrivacyContent() {
+export default async function TermsPage() {
   const { data } = await getTerms();
   const policy = data?.policy;
   if (!policy) return null;
@@ -29,7 +29,7 @@ async function PrivacyContent() {
   const body = sections
     .map(
       (s) =>
-        `<h3 id="${slug(s.title)}">${s.title}</h3>${s.description ?? ""}`,
+        `<h3 id="${slug(s.title)}">${s.title}</h3>${withImageText(s.description, s.title)}`,
     )
     .join("");
 
@@ -39,7 +39,11 @@ async function PrivacyContent() {
       {banner && (
         <Hero
           data={{
-            image: { src: banner.banner, alt: banner.banner_alt_text ?? "" },
+            image: {
+              src: banner.banner,
+              mobileSrc: banner.banner_mobile,
+              alt: banner.banner_alt_text ?? "",
+            },
             // one line per segment, the accent word sits on its own line
             title: titleLines(banner.banner_title),
             paragraph: text(banner.banner_description),
@@ -70,13 +74,5 @@ async function PrivacyContent() {
         }}
       />
     </main>
-  );
-}
-
-export default function PrivacyPage() {
-  return (
-    <Suspense fallback={<RouteLoader />}>
-      <PrivacyContent />
-    </Suspense>
   );
 }

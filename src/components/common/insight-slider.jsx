@@ -21,6 +21,7 @@ export default function InsightSlider({ items = [] }) {
   const track = useRef(null);
 
   useScrubTrack(wrap, track, {
+    lgUp: true,
     distance: (t) => {
       const box = t.parentElement;
       const style = getComputedStyle(box);
@@ -33,10 +34,20 @@ export default function InsightSlider({ items = [] }) {
     onUpdate: (self) => setAuto(Math.round(self.progress * (items.length - 1))),
   });
 
+  const onNativeScroll = () => {
+    if (window.innerWidth >= 1024 || !wrap.current || !items.length) return;
+    const box = wrap.current;
+    const maxScroll = box.scrollWidth - box.clientWidth;
+    if (maxScroll <= 0) return;
+    const progress = Math.max(0, Math.min(1, box.scrollLeft / maxScroll));
+    setAuto(Math.round(progress * (items.length - 1)));
+  };
+
   return (
     <div
       ref={wrap}
-      className="w-full overflow-x-clip motion-reduce:overflow-x-auto"
+      onScroll={onNativeScroll}
+      className="w-full overflow-x-auto lg:overflow-x-clip [scrollbar-width:none] [&::-webkit-scrollbar]:hidden outline-none motion-reduce:overflow-x-auto"
     >
       <div className="container mx-auto px-4">
         <ul
@@ -64,8 +75,8 @@ export default function InsightSlider({ items = [] }) {
                 <div className="relative aspect-481/287 overflow-hidden rounded-[30px]">
                   <Image
                     src={item?.image}
-                    alt={item?.title ?? ""}
-                    title={item?.title ?? ""}
+                    alt={item?.title || "Insight"}
+                    title={item?.title || "Insight"}
                     fill
                     sizes="(min-width: 1280px) 480px, 80vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

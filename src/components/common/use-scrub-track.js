@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function useScrubTrack(
   wrap,
   track,
-  { onUpdate, onRefresh, distance: measure, lgUp = false } = {},
+  { onUpdate, onRefresh, distance: measure, lgUp = true } = {},
 ) {
   useGSAP(
     () => {
@@ -28,9 +28,9 @@ export default function useScrubTrack(
         mm.add(
           `(prefers-reduced-motion: no-preference)${lgUp ? " and (min-width: 1024px)" : ""}`,
           () => {
-            const section = wrap.current.closest("section");
+            const section = wrap.current?.closest("section");
+            if (!section || !track.current) return;
             const pinSection =
-              window.innerWidth >= 1024 &&
               section.offsetHeight <= window.innerHeight + 1;
             // a section shorter than a tall window would leave the pin spacer showing underneath it
             if (pinSection) gsap.set(section, { minHeight: "100svh" });
@@ -57,8 +57,19 @@ export default function useScrubTrack(
                 onRefresh,
               },
             });
+
+            return () => {
+              if (pinSection && section) gsap.set(section, { clearProps: "minHeight" });
+              if (track.current) gsap.set(track.current, { clearProps: "x" });
+            };
           },
         );
+
+        if (window.innerWidth < 1024) {
+          const section = wrap.current?.closest("section");
+          if (section) gsap.set(section, { clearProps: "minHeight" });
+          if (track.current) gsap.set(track.current, { clearProps: "x" });
+        }
       };
       build();
 

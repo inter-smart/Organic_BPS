@@ -14,6 +14,7 @@ export default function AwardSlider({ items = [] }) {
   const track = useRef(null);
 
   useScrubTrack(wrap, track, {
+    lgUp: true,
     distance: (t) => {
       const box = t.parentElement;
       const style = getComputedStyle(box);
@@ -28,7 +29,7 @@ export default function AwardSlider({ items = [] }) {
   return (
     <div
       ref={wrap}
-      className="w-full overflow-x-clip motion-reduce:overflow-x-auto"
+      className="w-full overflow-x-auto lg:overflow-x-clip [scrollbar-width:none] [&::-webkit-scrollbar]:hidden outline-none motion-reduce:overflow-x-auto"
     >
       <div className="container mx-auto px-4">
         <ul
@@ -44,8 +45,8 @@ export default function AwardSlider({ items = [] }) {
               <div className="group relative aspect-552/368 overflow-hidden rounded-[30px]">
                 <Image
                   src={item?.image}
-                  alt={item?.title ?? "Award"}
-                  title={item?.title ?? "Award"}
+                  alt={item?.title || "Award"}
+                  title={item?.title || "Award"}
                   fill
                   sizes="(min-width: 1024px) 36vw, 78vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

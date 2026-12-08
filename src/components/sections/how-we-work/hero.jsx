@@ -14,7 +14,20 @@ export default function Hero({ data, banner }) {
       className="relative isolate flex min-h-150 flex-col justify-end overflow-hidden bg-basecolor4 text-white lg:min-h-[calc(885*var(--u))]"
     >
       <Parallax className="absolute inset-0 -z-10" from={0} to={25} scale={1} start="top top" end="bottom top">
-        <Image src={banner?.banner} alt={banner?.banner_alt_text} title={banner?.banner_alt_text} fill priority sizes="100vw" className="object-cover object-[35%_center] lg:object-center" />
+        <picture>
+          {banner?.banner_mobile && (
+            <source media="(max-width: 1023px)" srcSet={banner.banner_mobile} />
+          )}
+          <Image
+            src={banner?.banner}
+            alt={banner?.banner_alt_text || "How We Work banner"}
+            title={banner?.banner_alt_text || "How We Work banner"}
+            fill
+            priority
+            sizes="100vw"
+            className="size-full object-cover object-[35%_center] lg:object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-linear-to-t from-basecolor4/60 via-basecolor4/20 via-50% to-basecolor4/30" />
       </Parallax>
 
@@ -42,8 +55,8 @@ export default function Hero({ data, banner }) {
       </div>
 
       <a
-        href={data?.scroll?.href}
-        aria-label={data?.scroll?.label}
+        href={data?.scroll?.href || "#our-approach"}
+        aria-label={data?.scroll?.label || "Scroll to our approach"}
         className="absolute right-4 bottom-6 hidden size-12 items-center justify-center sm:flex lg:right-[calc(90*var(--u))] lg:bottom-[calc(80*var(--u))]"
       >
         <span className="relative block aspect-[50/14.7] w-10 rotate-90 animate-[bob_2.4s_ease-in-out_infinite] lg:w-12.25 motion-reduce:animate-none">

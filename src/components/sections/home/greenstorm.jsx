@@ -100,7 +100,7 @@ export default function Greenstorm({ data, title }) {
               variant="up"
               className="flex items-center justify-between gap-6 lg:-mt-5"
             >
-              <div className="relative h-10 w-60 sm:h-12 sm:w-72 lg:h-18 lg:w-102.5">
+              <div className="relative w-full h-[83px] ">
                 {data.logo_one ? (
                   <Image
                     src={data.logo_one}
@@ -109,18 +109,6 @@ export default function Greenstorm({ data, title }) {
                     fill
                     sizes="410px"
                     className="object-contain object-left mix-blend-darken"
-                  />
-                ) : null}
-              </div>
-              <div className="relative h-12 w-14 lg:h-20.75 lg:w-23.25">
-                {data.logo_two ? (
-                  <Image
-                    src={data.logo_two}
-                    alt="Greenstorm partner logo"
-                    title="Greenstorm partner logo"
-                    fill
-                    sizes="93px"
-                    className="object-contain"
                   />
                 ) : null}
               </div>
@@ -133,7 +121,7 @@ export default function Greenstorm({ data, title }) {
                   delay={0.1 * i}
                   className={`relative py-5 lg:py-0 lg:h-41.75 ${i % 2 === 0 ? "pr-0" : "pl-4 lg:pl-12"} ${i < 2 ? "" : ""} ${i < 2 ? "pb-0" : "lg:pt-6"} lg:flex lg:flex-col lg:justify-center`}
                 >
-                  <dt className="order-2 text-sm text-black sm:text-base lg:text-lead">
+                  <dt className="order-2 text-sm text-black sm:text-base lg:text-lead wrap-break-word">
                     {s?.label}
                   </dt>
                   <dd className="order-1 text-3xl/[1.2] font-medium text-black sm:text-4xl lg:text-[clamp(26px,calc(50*var(--u)),50px)]/[1.2]">
@@ -144,7 +132,13 @@ export default function Greenstorm({ data, title }) {
             </dl>
             {button.href ? (
               <Reveal variant="up" delay={0.2} className="mt-8 lg:mt-0">
-                <Button href={button.href}>{button.label}</Button>
+                <Button
+                  href={button.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {button.label}
+                </Button>
               </Reveal>
             ) : null}
           </div>

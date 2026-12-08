@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -28,24 +28,26 @@ export default function TimelineSlider({ items = [] }) {
 
       const build = () => {
         mm?.revert();
+        stRef.current = null;
         mm = gsap.matchMedia();
 
-        mm.add("(prefers-reduced-motion: no-preference)", () => {
-          const section = wrap.current?.closest("section");
-          if (!section || !track.current) return;
+        // Pinning and vertical-to-horizontal scrub ONLY apply on desktop (>= 1024px)
+        mm.add(
+          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+          () => {
+            const section = wrap.current?.closest("section");
+            if (!section || !track.current) return;
 
             const itemEls = gsap.utils.toArray("li", track.current);
             const count = itemEls.length;
             if (count === 0) return;
 
-            const pinSection =
-              window.innerWidth >= 1024 &&
-              section.offsetHeight <= window.innerHeight + 1;
+            const pinSection = section.offsetHeight <= window.innerHeight + 1;
             if (pinSection) gsap.set(section, { minHeight: "100svh" });
 
-          const availWidth = wrap.current.clientWidth;
-          const trackWidth = track.current.scrollWidth;
-          const maxScroll = Math.max(0, trackWidth - availWidth);
+            const availWidth = wrap.current.clientWidth;
+            const trackWidth = track.current.scrollWidth;
+            const maxScroll = Math.max(0, trackWidth - availWidth);
 
             // For each item, compute how far the track needs to translate left (targetX)
             // so that the item is comfortably visible within the container.
@@ -75,16 +77,16 @@ export default function TimelineSlider({ items = [] }) {
                 setActive(activeIdx);
               }
 
-            // Piecewise smooth interpolation for track horizontal position
-            // Uses smoothstep (cubic Hermite) for organic gliding with zero sudden jerk
-            const u = Math.max(0, Math.min(count - 1, p * count - 0.5));
-            const baseIdx = Math.floor(u);
-            const rawFrac = u - baseIdx;
-            const smoothFrac = rawFrac * rawFrac * (3 - 2 * rawFrac);
-            const nextIdx = Math.min(count - 1, baseIdx + 1);
-            const currentX =
-              targetX[baseIdx] +
-              smoothFrac * (targetX[nextIdx] - targetX[baseIdx]);
+              // Piecewise smooth interpolation for track horizontal position
+              // Uses smoothstep (cubic Hermite) for organic gliding with zero sudden jerk
+              const u = Math.max(0, Math.min(count - 1, p * count - 0.5));
+              const baseIdx = Math.floor(u);
+              const rawFrac = u - baseIdx;
+              const smoothFrac = rawFrac * rawFrac * (3 - 2 * rawFrac);
+              const nextIdx = Math.min(count - 1, baseIdx + 1);
+              const currentX =
+                targetX[baseIdx] +
+                smoothFrac * (targetX[nextIdx] - targetX[baseIdx]);
 
               gsap.set(track.current, { x: -currentX });
             };
@@ -110,8 +112,22 @@ export default function TimelineSlider({ items = [] }) {
             });
 
             stRef.current = tween.scrollTrigger;
+
+            return () => {
+              stRef.current = null;
+              if (pinSection && section)
+                gsap.set(section, { clearProps: "minHeight" });
+              if (track.current) gsap.set(track.current, { clearProps: "x" });
+            };
           },
         );
+
+        // Below 1024px: ensure no leftover GSAP transform or pin styles linger
+        if (window.innerWidth < 1024) {
+          const section = wrap.current?.closest("section");
+          if (section) gsap.set(section, { clearProps: "minHeight" });
+          if (track.current) gsap.set(track.current, { clearProps: "x" });
+        }
       };
 
       build();
@@ -143,56 +159,69 @@ export default function TimelineSlider({ items = [] }) {
     { scope: wrap, dependencies: [items] },
   );
 
-  const scrollToItem = (i) => {
-    const st = stRef.current;
-    if (st && window.innerWidth >= 1024 && items?.length) {
-      const targetP = (i + 0.5) / items.length;
-      window.scrollTo({
-        top: st.start + targetP * (st.end - st.start),
-        behavior: "smooth",
-      });
-      return;
-    }
-    const itemEl = track.current?.querySelectorAll("li")[i];
-    const box = wrap.current;
-    if (!itemEl || !box) return;
+  const scrollToItem = useCallback(
+    (i) => {
+      const st = stRef.current;
+      if (st && window.innerWidth >= 1024 && items?.length) {
+        const targetP = (i + 0.5) / items.length;
+        window.scrollTo({
+          top: st.start + targetP * (st.end - st.start),
+          behavior: "smooth",
+        });
+        return;
+      }
+      const itemEl = track.current?.querySelectorAll("li")[i];
+      const box = wrap.current;
+      if (!itemEl || !box) return;
 
-    activeRef.current = i;
-    setActive(i);
-    const itemRect = itemEl.getBoundingClientRect();
-    const boxRect = box.getBoundingClientRect();
-    const from = box.scrollLeft;
-    const to =
-      from +
-      itemRect.left -
-      boxRect.left -
-      (box.clientWidth - itemRect.width) / 2;
-    cancelAnimationFrame(raf.current);
-    gliding.current = true;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / 900);
-      box.scrollLeft = from + (to - from) * (t * t * (3 - 2 * t));
-      if (t < 1) raf.current = requestAnimationFrame(step);
-      else gliding.current = false;
-    };
-    raf.current = requestAnimationFrame(step);
-  };
+      activeRef.current = i;
+      setActive(i);
+      const itemRect = itemEl.getBoundingClientRect();
+      const boxRect = box.getBoundingClientRect();
+      const from = box.scrollLeft;
+      const rawTo =
+        from +
+        itemRect.left -
+        boxRect.left -
+        (box.clientWidth - itemRect.width) / 2;
+      const maxScroll = Math.max(0, box.scrollWidth - box.clientWidth);
+      const to = Math.max(0, Math.min(maxScroll, rawTo));
+
+      cancelAnimationFrame(raf.current);
+      gliding.current = true;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 900);
+        box.scrollLeft = from + (to - from) * (t * t * (3 - 2 * t));
+        if (t < 1) raf.current = requestAnimationFrame(step);
+        else gliding.current = false;
+      };
+      raf.current = requestAnimationFrame(step);
+    },
+    [items?.length],
+  );
 
   useEffect(() => {
     if (items.length < 2) return;
-    const mobile = window.matchMedia("(max-width: 959px)");
+    const mobile = window.matchMedia("(max-width: 1023px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    const isVisible = () => {
+      if (!wrap.current) return false;
+      const rect = wrap.current.getBoundingClientRect();
+      return rect.top < window.innerHeight && rect.bottom > 0;
+    };
+
     const id = setInterval(() => {
-      if (!mobile.matches || still.matches || paused.current) return;
+      if (!mobile.matches || still.matches || paused.current || !isVisible())
+        return;
       scrollToItem((activeRef.current + 1) % items.length);
     }, 3000);
     return () => {
       clearInterval(id);
       cancelAnimationFrame(raf.current);
     };
-  }, [items.length]);
+  }, [items.length, scrollToItem]);
 
   const onNativeScroll = () => {
     if (
@@ -245,12 +274,31 @@ export default function TimelineSlider({ items = [] }) {
       aria-label="Organic BPS timeline"
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="relative ml-[calc(-1*var(--bleed))] w-[calc(100%+var(--bleed))] overflow-x-clip outline-none [--bleed:16px] lg:[--bleed:calc(27*var(--u))] focus-visible:ring-2 focus-visible:ring-basecolor3 motion-reduce:overflow-x-auto"
+      onScroll={onNativeScroll}
+      onPointerEnter={() => {
+        paused.current = true;
+      }}
+      onPointerLeave={() => {
+        paused.current = false;
+      }}
+      onTouchStart={() => {
+        paused.current = true;
+      }}
+      onTouchEnd={() => {
+        paused.current = false;
+      }}
+      onFocus={() => {
+        paused.current = true;
+      }}
+      onBlur={() => {
+        paused.current = false;
+      }}
+      className="relative ml-[calc(-1*var(--bleed))] w-[calc(100%+var(--bleed))] overflow-x-auto lg:overflow-x-clip [scrollbar-width:none] [&::-webkit-scrollbar]:hidden outline-none [--bleed:16px] lg:[--bleed:calc(27*var(--u))] focus-visible:ring-2 focus-visible:ring-basecolor3 motion-reduce:overflow-x-auto"
     >
       {/* dashed guide line — fixed to the viewport so it fades out at both edges while the row moves */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[88px] lg:top-[calc(88*var(--u))] border-t border-dashed border-basecolor [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
+        className="pointer-events-none fixed lg:absolute inset-x-0 top-[88px] lg:top-[calc(88*var(--u))] border-t border-dashed border-basecolor [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
       />
       <ol
         ref={track}
