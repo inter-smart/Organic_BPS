@@ -56,7 +56,7 @@ export default async function HowWeWorkPage() {
     <main>
       <Hero data={local_data.hero} banner={banner} />
       <Approach section_one={section_one} />
-      <div className="container mx-auto px-4 xl:px-0 mb-10 2xl:mb-25">
+      <div className="container xl:px-0 mb-10 2xl:mb-25">
         <div className="rounded-[20px] sm:rounded-[40px] 2xl:rounded-[60px] bg-[#F6F6F6] overflow-hidden">
           <Methodology
             section_two={section_two}

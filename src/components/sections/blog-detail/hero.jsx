@@ -12,7 +12,7 @@ export default function Hero({ data, categories }) {
       aria-labelledby="article-title"
       className="relative overflow-hidden bg-basecolor4 pt-32 pb-12 text-white lg:pt-[calc(214*var(--u))] lg:pb-[calc(88*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           as="p"
           variant="fade"

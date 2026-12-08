@@ -43,7 +43,7 @@ export default function Authentic({ data, title }) {
       aria-labelledby="authentic-title"
       className="overflow-x-clip bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-10 lg:grid-cols-[866fr_735fr] lg:items-start lg:gap-x-[calc(119*var(--u))]">
           <Reveal
             variant="clip"

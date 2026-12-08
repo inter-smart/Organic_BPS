@@ -11,7 +11,7 @@ export default function Growth({ data, items = [], title }) {
       aria-labelledby="growth-title"
       className="bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-10 lg:grid-cols-[819fr_900fr] lg:items-start lg:gap-0">
           <div>
             <Reveal variant="up">

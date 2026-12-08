@@ -31,7 +31,7 @@ export default function Hero({ data, banner }) {
         <div className="absolute inset-0 bg-linear-to-t from-basecolor4/60 via-basecolor4/20 via-50% to-basecolor4/30" />
       </Parallax>
 
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 pt-32 pb-16 lg:grid-cols-[minmax(0,763fr)_minmax(0,642fr)] lg:items-end lg:gap-x-[calc(60*var(--u))] lg:pt-[calc(120*var(--u))] lg:pb-[calc(80*var(--u))] lg:pr-[calc(105*var(--u))]">
           <div>
             <Reveal variant="blur" duration={1.1} immediate>

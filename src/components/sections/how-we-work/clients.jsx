@@ -11,7 +11,7 @@ export default function Clients({ section_six, partners }) {
       aria-labelledby="relationships-title"
       className="overflow-x-clip bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid items-start gap-10 lg:grid-cols-[907fr_813fr] lg:gap-x-0">
           <div>
             <Reveal

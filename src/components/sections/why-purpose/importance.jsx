@@ -56,7 +56,7 @@ export default function Importance({ data, benefits = [], title }) {
       aria-labelledby="matters-title"
       className="bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-12 lg:grid-cols-[806fr_914fr] lg:items-start lg:gap-0">
           <div>
             <Reveal variant="up">

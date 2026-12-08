@@ -36,7 +36,7 @@ export default function Team({ data }) {
       aria-labelledby="team-title"
       className="relative overflow-hidden bg-basecolor7 py-16 text-white sm:py-20 lg:flex lg:min-h-270 lg:items-center lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-10 lg:grid-cols-[976fr_630fr] lg:gap-x-[5vw] lg:gap-y-0">
           <div className="lg:flex lg:flex-col lg:justify-between lg:gap-[calc(60*var(--u))]">
             <Reveal variant="up">

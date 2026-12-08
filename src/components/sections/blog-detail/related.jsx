@@ -16,7 +16,7 @@ export default function Related({ data, articles = [] }) {
       aria-labelledby="related-title"
       className="bg-basecolor15 py-16 sm:py-20 lg:pt-[calc(93*var(--u))] lg:pb-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="lg:max-w-[962px]">
             <Reveal

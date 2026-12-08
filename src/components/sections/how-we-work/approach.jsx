@@ -9,7 +9,7 @@ import { lineFrom, text } from "@/lib/cms-text";
 export default function Approach({ data, section_one }) {
   return (
     <section id="our-approach" aria-labelledby="approach-title" className="bg-white py-16 text-center sm:py-20 lg:py-[calc(100*var(--u))]">
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal as="p" variant="fade" className="text-sm font-bold tracking-[0.19em] text-basecolor14 uppercase lg:text-[clamp(13px,calc(20*var(--u)),20px)]">
           {section_one?.title}
         </Reveal>

@@ -58,7 +58,7 @@ export default function Greenstorm({ data, title }) {
       aria-labelledby="greenstorm-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:min-h-270 lg:items-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-6 lg:grid-cols-[832fr_753fr] lg:gap-12">
           <Reveal variant="up">
             <Heading

@@ -18,7 +18,7 @@ export default function Perspectives({ data, items }) {
       aria-labelledby="perspectives-title"
       className="bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="lg:pl-[calc(40*var(--u))]">
           <Reveal
             as="p"

@@ -16,7 +16,7 @@ export default function Recognition({ data, awards }) {
       aria-labelledby="recognition-title"
       className="relative overflow-hidden bg-white py-[40px_20px] sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-0">
           <div>
             <Reveal

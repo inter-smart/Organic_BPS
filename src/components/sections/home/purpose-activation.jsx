@@ -36,7 +36,7 @@ export default function PurposeActivation({ data }) {
       aria-labelledby="purpose-activation-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:h-259 lg:flex-col lg:items-center lg:justify-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <TextReveal
           as="h2"
           lines={revealLines(data.title)}

@@ -34,7 +34,7 @@ export default function Hero({ data }) {
         <HeroMedia slides={slides} />
       </Parallax>
 
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="relative pt-28 pb-24 lg:pt-30 lg:pb-0">
           <Reveal variant="blur" duration={1.1} immediate>
             <Heading

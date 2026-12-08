@@ -13,7 +13,7 @@ export default function Locations({ data, title, offices = [], mapHref }) {
       aria-labelledby="locations-title"
       className="relative bg-basecolor7 py-16 text-white sm:py-20 lg:py-27.5! 2xl:py-37.5! 3xl:py-45!"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-0">
           <div>
             <Reveal variant="up">

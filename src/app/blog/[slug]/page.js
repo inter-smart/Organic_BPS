@@ -49,7 +49,7 @@ export default async function BlogDetailPage({ params }) {
         id="article"
         className="scroll-mt-20 bg-white py-12 lg:pt-[calc(80*var(--u))] lg:pb-[calc(100*var(--u))]"
       >
-        <div className="container mx-auto px-4">
+        <div className="container">
           <Share />
           <div
             className="typography article-copy mt-8 lg:mt-[calc(32*var(--u))]"

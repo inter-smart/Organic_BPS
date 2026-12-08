@@ -32,7 +32,7 @@ export default function OurPurpose({ data }) {
         ) : null}
         <div className="absolute inset-0 bg-black/80" />
       </Parallax>
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           as="p"
           variant="fade"

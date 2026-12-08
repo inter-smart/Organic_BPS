@@ -8,7 +8,7 @@ import { RichLines } from "@/components/common/rich-text";
 export default function Footer({ data }) {
   return (
     <footer id="contact" className="bg-white">
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="relative pt-12 pb-14 lg:pt-27 lg:pb-12">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-0 lg:min-h-140.5">
             {/* brand + CTA headline */}
@@ -71,7 +71,7 @@ export default function Footer({ data }) {
       </div>
 
       <div className="bg-black text-white">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="flex flex-col items-center gap-4 py-5 text-center text-sm sm:text-base md:flex-row md:justify-between lg:min-h-22.75 lg:py-3 lg:text-[clamp(14px,calc(18*var(--u)),18px)]">
             <p className="md:flex-1 md:text-left lg:flex-[1.4] lg:whitespace-nowrap">
               {data?.copyright}

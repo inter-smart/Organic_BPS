@@ -29,7 +29,7 @@ export default function FounderBio({ data }) {
         </text>
       </svg>
 
-      <div className="container mx-auto px-4 flex flex-col justify-end">
+      <div className="container flex flex-col justify-end">
         <div className="relative grid items-end gap-8 pt-16 lg:grid-cols-[7fr_12fr] lg:items-stretch lg:gap-0 lg:pt-0">
           <Reveal
             variant="right"

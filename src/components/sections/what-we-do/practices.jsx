@@ -28,7 +28,7 @@ export default function Practices({ data, practices = [] }) {
       aria-labelledby="practices-title"
       className="relative bg-white py-10 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           as="p"
           variant="fade"

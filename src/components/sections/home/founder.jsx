@@ -16,7 +16,7 @@ export default function Founder({ data, title }) {
       className="relative isolate overflow-hidden bg-black text-white lg:h-270"
     >
       <div className="relative z-10 lg:flex lg:h-full lg:items-center">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="py-16 sm:py-20 lg:py-0">
             <div className="lg:max-w-[50%] 2xl:max-w-[56%]">
               <Reveal variant="up">

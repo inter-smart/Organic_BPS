@@ -44,7 +44,7 @@ export default function Listing({ data }) {
       aria-labelledby="latest-title"
       className="relative scroll-mt-20 bg-basecolor15 py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="lg:max-w-[962px]">
             <Reveal

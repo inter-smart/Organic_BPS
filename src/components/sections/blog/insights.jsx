@@ -16,7 +16,7 @@ export default function Insights({ featured, listing }) {
         aria-labelledby="featured-title"
         className="relative bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
       >
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="mx-auto text-center">
             <Reveal
               as="p"

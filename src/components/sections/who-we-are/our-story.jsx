@@ -12,7 +12,7 @@ export default function OurStory({ data, history }) {
       aria-labelledby="our-story-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:min-h-[min(100svh,1080px)] lg:flex-col lg:justify-center lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-0">
           <Reveal variant="up">
             <Heading
@@ -49,7 +49,7 @@ export default function OurStory({ data, history }) {
           </div>
         </div>
       </div>
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           variant="up"
           delay={0.2}

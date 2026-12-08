@@ -12,7 +12,7 @@ export default function CoreBelief({ data, core_belief }) {
       aria-labelledby="core-belief-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:min-h-[calc(975*var(--u))] lg:items-center lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-0">
           <div>
             <Reveal

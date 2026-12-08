@@ -81,7 +81,7 @@ export default function Newsletter({ data }) {
       aria-labelledby="newsletter-title"
       className="bg-basecolor14 py-16 text-white sm:py-20 lg:py-[calc(63*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[1160fr_560fr] lg:items-center lg:gap-0">
           <Reveal variant="up">
             <Heading

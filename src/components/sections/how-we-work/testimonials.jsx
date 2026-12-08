@@ -10,7 +10,7 @@ export default function Testimonials({ section_five, testimonials, data }) {
       aria-labelledby="testimonials-title"
       className="bg-black py-16 text-white sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           as="p"
           variant="fade"

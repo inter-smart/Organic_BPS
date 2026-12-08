@@ -9,7 +9,7 @@ export default function CareersCta({ data, title }) {
       aria-labelledby="careers-title"
       className="relative bg-basecolor py-16 text-white sm:py-20 lg:flex lg:min-h-[calc(327*var(--u))] lg:items-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between lg:gap-10">
           <Reveal variant="up">
             <Heading

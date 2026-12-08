@@ -9,7 +9,7 @@ export default function QuickLinks({ data }) {
       aria-labelledby="quick-links-title"
       className="scroll-mt-20 bg-white py-12 sm:py-16 lg:pt-[calc(41*var(--u))] lg:pb-[calc(60*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <Reveal
           as="h2"
           variant="fade"

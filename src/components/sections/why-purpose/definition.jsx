@@ -14,7 +14,7 @@ export default function Definition({ data, statements, title }) {
       aria-labelledby="what-is-title"
       className="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-8 lg:grid-cols-[580fr_1140fr] lg:items-center lg:gap-0">
           <Reveal variant="up">
             <Heading

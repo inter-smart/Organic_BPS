@@ -11,7 +11,7 @@ export default function Policy({ data }) {
       aria-labelledby="policy-title"
       className="relative bg-white py-16 sm:py-20 lg:pt-[calc(124*var(--u))] lg:pb-[calc(100*var(--u))]"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-8 lg:grid-cols-[783fr_928fr] lg:gap-0">
           <div>
             <Reveal as="p" variant="fade" className="text-xs font-bold tracking-[0.18em] text-basecolor14 uppercase lg:text-body">

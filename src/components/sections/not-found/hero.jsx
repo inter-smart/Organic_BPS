@@ -14,7 +14,7 @@ export default function Hero({ data }) {
       <Image src={data?.image?.src} alt={data?.image?.alt ?? ""} title={data?.image?.alt ?? ""} fill priority sizes="100vw" className="-z-10 object-cover object-[72%_center] lg:object-center" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-basecolor4/97 via-basecolor4/84 via-52% to-basecolor4/45" />
 
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 pt-32 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,548px)] lg:items-center lg:gap-x-8 lg:pt-[calc(60*var(--u))] lg:pb-0 lg:pr-[calc(84*var(--u))]">
           <div>
             <Reveal variant="blur" duration={1.1} immediate>

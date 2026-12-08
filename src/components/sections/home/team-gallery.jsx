@@ -27,7 +27,7 @@ export default function TeamGallery({ data, gallery, title }) {
       aria-labelledby="people-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:min-h-270 lg:items-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <Reveal variant="up">

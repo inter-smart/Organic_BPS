@@ -28,7 +28,7 @@ export default function Moments({ data, items = [], title }) {
         className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-32% to-black"
       />
 
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-12 lg:grid-cols-[761fr_959fr] lg:items-start lg:gap-0">
           <div>
             <Reveal variant="up">

@@ -41,7 +41,7 @@ export default function Hero({ banner }) {
         />
       </Parallax>
 
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-10 pt-28 pb-24 lg:grid-cols-2 lg:items-end lg:gap-0 lg:pt-30 lg:pb-[calc(100*var(--u))]">
           <div>
             <Reveal variant="blur" duration={1.1} immediate>

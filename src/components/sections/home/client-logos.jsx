@@ -11,7 +11,7 @@ export default function ClientLogos({ data, partners, title }) {
       aria-labelledby="clients-title"
       className="relative overflow-hidden border-t border-[#cdc6c6] bg-white pt-14 pb-12 sm:pt-16 lg:pt-24 lg:pb-16"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="text-center">
           <Reveal variant="up">
             <Heading

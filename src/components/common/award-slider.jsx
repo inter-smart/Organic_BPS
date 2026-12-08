@@ -31,7 +31,7 @@ export default function AwardSlider({ items = [] }) {
       ref={wrap}
       className="w-full overflow-x-auto lg:overflow-x-clip [scrollbar-width:none] [&::-webkit-scrollbar]:hidden outline-none motion-reduce:overflow-x-auto"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <ul
           ref={track}
           aria-label="Awards"

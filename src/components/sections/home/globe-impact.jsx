@@ -29,7 +29,7 @@ export default function GlobeImpact({ data, pins, stats, title }) {
       className="relative isolate z-10 overflow-hidden bg-basecolor4 py-16 text-white sm:py-20 lg:-mt-[100svh] lg:h-svh lg:py-0"
     >
       <div className="relative z-10 lg:pointer-events-none lg:flex lg:h-full lg:items-center">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="grid gap-10 lg:grid-cols-[594fr_1fr] lg:gap-0">
             <div className="lg:pointer-events-auto lg:max-w-150">
               <Reveal variant="up">
@@ -66,7 +66,7 @@ export default function GlobeImpact({ data, pins, stats, title }) {
         <GlobeView pins={globePins} className="size-full" />
       </div>
       <div className="relative z-10 mt-10 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0 lg:flex lg:h-full">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="relative lg:h-full">
             <ul className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:pointer-events-auto lg:absolute lg:top-[14.7%] lg:-right-4 lg:bottom-[8%] lg:w-57.5 lg:grid-cols-1 lg:content-evenly lg:gap-0">
               {stats?.map((stat, i) => {

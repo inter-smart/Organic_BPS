@@ -40,7 +40,7 @@ export default function Hero({ data }) {
         </picture>
         <div className="absolute inset-0 bg-linear-to-r from-basecolor4/97 via-basecolor4/84 via-52% to-basecolor4/45" />
       </Parallax>
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="pt-32 pb-24 lg:pt-[calc(348*var(--u))] lg:pb-0">
           <Reveal variant="blur" duration={1.1} immediate>
             <Heading
@@ -66,7 +66,7 @@ export default function Hero({ data }) {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 hidden sm:block lg:bottom-[calc(82*var(--u))]">
-        <div className="container mx-auto px-4">
+        <div className="container">
           <div className="flex justify-end">
             <a
               href={scroll.href}

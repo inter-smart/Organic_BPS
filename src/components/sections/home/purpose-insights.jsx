@@ -14,7 +14,7 @@ export default function PurposeInsights({ data, blogs, title }) {
       aria-labelledby="insights-title"
       className="relative overflow-hidden bg-black py-16 text-white sm:py-20 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-0">
           <Reveal variant="up">
             <Heading

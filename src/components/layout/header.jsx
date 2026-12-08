@@ -123,7 +123,7 @@ export default function Header({ data }) {
           : "pt-5 sm:pt-7 lg:pt-11",
       )}
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="flex items-center justify-between">
           <Link
             href="/"

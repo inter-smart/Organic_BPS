@@ -15,7 +15,7 @@ export default function WhatWeDo({ data, title }) {
       aria-labelledby="what-we-do-title"
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:flex lg:items-center lg:py-0"
     >
-      <div className="container mx-auto px-4">
+      <div className="container">
         <div className="grid items-center gap-10 lg:grid-cols-[834fr_690fr] 2xl:grid-cols-[834fr_690fr] lg:gap-27">
           <div
             data-hi
