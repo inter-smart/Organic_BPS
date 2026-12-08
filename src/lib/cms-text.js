@@ -1,6 +1,4 @@
-const API_HOST = process.env.API_URL
-  ? new URL(process.env.API_URL).host
-  : "";
+const API_HOST = process.env.API_URL ? new URL(process.env.API_URL).host : "";
 
 const entities = {
   "&nbsp;": " ",
@@ -79,23 +77,68 @@ export function listItems(html) {
   return (html?.match(/<li[\s\S]*?<\/li>/g) ?? []).map(text).filter(Boolean);
 }
 
-// One segment list per <p>; <span class="text-basecolor"> becomes an accent.
+// Inline styling tags and the segment flag each one sets.
+const styleTags = {
+  strong: "bold",
+  b: "bold",
+  em: "italic",
+  i: "italic",
+  u: "underline",
+  s: "strike",
+  strike: "strike",
+  del: "strike",
+  sub: "sub",
+  sup: "sup",
+  mark: "mark",
+};
+const tagPattern = new RegExp(
+  `(</?(?:span|br|${Object.keys(styleTags).join("|")})\\b[^>]*>)`,
+  "i",
+);
+
+// One segment list per <p>: <span class="text-basecolor"> is an accent, the
+// tags in styleTags set their flag (nesting allowed), <br> is { br: true }.
 export function segmentParagraphs(html) {
   return blocks(html)
     .map((block) => {
-      const spans = [...block.matchAll(/<span([^>]*)>([\s\S]*?)<\/span>/g)];
-      const parts = spans.length
-        ? spans.map(([, attrs, inner]) => ({
-            t: text(inner),
-            accent: /text-basecolor\b/.test(attrs),
-          }))
-        : [{ t: text(block) }];
-      return parts
-        .filter((s) => s.t)
-        .map((s, i, all) => {
-          const gap = i && !/\s$/.test(all[i - 1].t) ? " " : "";
-          return s.accent ? { t: gap + s.t, accent: true } : { t: gap + s.t };
+      const segs = [];
+      const spans = [];
+      const open = [];
+      block
+        .replace(/^<p[^>]*>|<\/p>$/gi, "")
+        .split(tagPattern)
+        .forEach((part) => {
+          const tag = /^<(\/?)([a-z]+)\b([^>]*)>$/i.exec(part);
+          if (!tag) {
+            const t = text(part);
+            if (!t && !/\s/.test(part)) return;
+            const seg = {
+              t: t
+                ? (/^\s/.test(part) ? " " : "") +
+                  t +
+                  (/\s$/.test(part) ? " " : "")
+                : " ",
+            };
+            if (spans.includes(true)) seg.accent = true;
+            open.forEach((flag) => (seg[flag] = true));
+            return segs.push(seg);
+          }
+          const [, close, name, attrs] = tag;
+          const kind = name.toLowerCase();
+          if (kind === "br") return segs.push({ br: true });
+          if (kind === "span") {
+            if (close) spans.pop();
+            else spans.push(/text-basecolor\b/.test(attrs));
+            return;
+          }
+          if (close) open.splice(open.lastIndexOf(styleTags[kind]), 1);
+          else open.push(styleTags[kind]);
         });
+      while (segs.length && segs[0].t?.trim() === "") segs.shift();
+      if (segs[0]?.t) segs[0].t = segs[0].t.trimStart();
+      const last = segs[segs.length - 1];
+      if (last?.t) last.t = last.t.trimEnd();
+      return segs;
     })
     .filter((p) => p.length);
 }
@@ -192,7 +235,6 @@ export function figure(raw) {
   const m = /^(\d+(?:\.\d+)?)\s*(.*)$/.exec((raw ?? "").trim());
   return { value: m ? Number(m[1]) : 0, suffix: m?.[2] ?? "" };
 }
-
 
 // One line per block span; word colours come from the editor's data-color.
 export const lineFrom = (html) => {
