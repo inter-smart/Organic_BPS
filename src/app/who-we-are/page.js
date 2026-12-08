@@ -22,37 +22,33 @@ export default async function page() {
   const { data } = await getWhoWeAre();
   if (!data) return null;
 
-  const { page_cms: cms, banner, history,core_belief, our_values, awards } = data;
+  const {
+    page_cms: cms,
+    banner,
+    history,
+    core_belief,
+    our_values,
+    awards,
+  } = data;
 
   return (
     <div>
       <MetaTags html={data.banner?.other_meta_tags} />
       {banner && <Hero banner={banner} />}
       {cms?.section_one && (
-        <OurStory
-          data={cms.section_one}
-          history={history}
-        />
+        <OurStory data={cms.section_one} history={history} />
       )}
       {cms?.section_two && <OurPurpose data={cms.section_two} />}
       {cms?.section_three && (
         <CoreBelief data={cms.section_three} core_belief={core_belief} />
       )}
       {cms?.section_four && (
-        <Values
-          data={cms.section_four}
-          items={our_values}
-        />
+        <Values data={cms.section_four} items={our_values} />
       )}
       {cms?.founder && <FounderBio data={cms.founder} />}
-      {cms?.section_six && (
-        <Team data={cms.section_six} />
-      )}
+      {cms?.section_six && <Team data={cms.section_six} />}
       {cms?.section_seven && (
-        <Recognition
-          data={cms.section_seven}
-          awards={awards}
-        />
+        <Recognition data={cms.section_seven} awards={awards} />
       )}
     </div>
   );
