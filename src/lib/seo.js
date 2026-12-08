@@ -3,9 +3,9 @@ import { metadataFromTags } from "@/lib/meta-tags";
 
 const SITE_NAME = "Organic BPS";
 const DEFAULT_IMAGE = {
-  url: "/images/og-image.png",
+  url: "/images/og-image-v3.png",
   width: 1200,
-  height: 260,
+  height: 630,
   alt: "Organic BPS",
 };
 
