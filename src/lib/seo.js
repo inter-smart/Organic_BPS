@@ -5,7 +5,7 @@ const SITE_NAME = "Organic BPS";
 const DEFAULT_IMAGE = {
   url: "/images/og-image.png",
   width: 1200,
-  height: 630,
+  height: 260,
   alt: "Organic BPS",
 };
 
