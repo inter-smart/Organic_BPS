@@ -65,7 +65,7 @@ export default function ValueCards({ items = [] }) {
           key={item?.id ?? i}
           data-card
           className={cn(
-            "relative py-6 transition-[opacity,transform] duration-500 ease-out will-change-transform lg:py-12.5 2xl:py-17.5 not-last:border-b not-last:border-white/10",
+            "relative py-6 transition-[opacity,transform] duration-500 ease-out will-change-transform lg:py-12.5 1xl:py-17.5 not-last:border-b not-last:border-white/10",
             active === i && "border-b-0!",
           )}
         >
@@ -83,16 +83,16 @@ export default function ValueCards({ items = [] }) {
           <div className="relative flex items-center gap-5 px-5 lg:gap-[calc(52*var(--u))] lg:px-[calc(40*var(--u))]">
             <span
               className={cn(
-                "w-12 shrink-0 text-3xl/[1] font-medium transition-colors duration-500 lg:w-[calc(64*var(--u))] lg:text-stat/[1] text-[#464646]",
+                "w-12 shrink-0 text-3xl/[1] 1xl:text-[44px] 3xl:text-6xl font-medium transition-colors duration-500 lg:w-[calc(64*var(--u))] lg:text-stat/[1] text-[#464646]",
               )}
             >
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>
-              <p className="text-base/[1.4] font-medium text-white lg:text-label">
+              <p className="text-base/[1.4] font-medium text-white lg:text-label 1xl:text-xl 3xl:text-[25px]">
                 {item?.title}
               </p>
-              <h3 className="text-2xl/[1.15] font-bold text-white sm:text-4xl/[1.15] lg:text-value">
+              <h3 className="text-2xl/[1.15] font-bold text-white sm:text-4xl/[1.15] lg:text-value 1xl:text-5xl 1xl:mt-5 3xl:text-[67px]">
                 {item?.description}
               </h3>
             </div>

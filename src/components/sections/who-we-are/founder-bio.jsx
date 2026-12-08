@@ -11,12 +11,23 @@ export default function FounderBio({ data }) {
       aria-labelledby="founder-bio-title"
       className="relative isolate overflow-hidden bg-white lg:flex lg:min-h-[calc(900*var(--u))]"
     >
-      {/* oversized brand word running up the left edge */}
-      <span
+      <svg
         aria-hidden="true"
-        data-text="Organic BPS"
-        className="pointer-events-none absolute bottom-0 left-[calc(26*var(--u))] -z-10 hidden rotate-180 text-[calc(135*var(--u))]/[1] font-bold tracking-[-0.02em] whitespace-nowrap text-basecolor/20 select-none before:content-[attr(data-text)] [writing-mode:vertical-rl] lg:block"
-      ></span>
+        viewBox="0 0 150 900"
+        className="pointer-events-none absolute inset-y-0 left-[calc(26*var(--u))] -z-10 hidden h-full w-auto fill-current text-basecolor/20 select-none lg:block"
+      >
+        <text
+          x="0"
+          y="0"
+          textLength="900"
+          lengthAdjust="spacingAndGlyphs"
+          transform="translate(115 900) rotate(-90)"
+          className="font-bold tracking-[-0.02em]"
+          style={{ fontSize: 152 }}
+        >
+          Organic BPS
+        </text>
+      </svg>
 
       <div className="container mx-auto px-4 flex flex-col justify-end">
         <div className="relative grid items-end gap-8 pt-16 lg:grid-cols-[7fr_12fr] lg:items-stretch lg:gap-0 lg:pt-0">
