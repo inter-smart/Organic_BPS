@@ -207,3 +207,6 @@ Follow these in new builds; they replace the older behaviour described above whe
 
 ## Corporate Statements slider (2026-12-01)
 - In `why-purpose/distinctions-slider.jsx`, `Reveal` wraps the outer carousel container (`once`) rather than individual Embla `<li>` slides so `loop: true` wrap-around transforms never conflict with `[data-reveal]` transitions.
+
+## Asset caching (2026-12-28)
+- `next.config.mjs` sends `Cache-Control: public, max-age=2592000` for `/images` and `/videos` and sets `images.minimumCacheTTL` to 30 days. Image quality stays at 100. Give a replaced file a new name, or browsers keep the old one for up to 30 days.

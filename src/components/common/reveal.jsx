@@ -35,7 +35,9 @@ export default function Reveal({
     const need = variant === "clip" ? 0.05 : amount;
     // visible once `need` of it is on screen; back to hidden only when it has fully left (no pop while partly visible)
     const io = new IntersectionObserver(
-      ([e]) => {
+      (entries) => {
+        // a busy main thread can queue several entries; only the last one is current
+        const e = entries[entries.length - 1];
         if (e.intersectionRatio >= need) {
           ref.current.dataset.in = "1";
           if (once) io.disconnect();

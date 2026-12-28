@@ -46,6 +46,13 @@ const nextConfig = {
         ],
       },
     ];
+    // files in public/ are otherwise rechecked on every visit
+    for (const source of ["/images/:path*", "/videos/:path*"]) {
+      rules.push({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      });
+    }
     if (process.env.NEXT_PUBLIC_APP_ENV !== "production") {
       rules.push({
         source: "/:path*",
@@ -58,6 +65,7 @@ const nextConfig = {
   },
   images: {
     qualities: [100],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",

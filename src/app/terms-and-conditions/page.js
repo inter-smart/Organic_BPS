@@ -7,7 +7,7 @@ import { buildMetadata, cmsMeta } from "@/lib/seo";
 import { paragraphs, slug, text, withImageText } from "@/lib/cms-text";
 import { titleLines } from "@/lib/utils";
 
-// const CACHE = false;
+
 const getTerms = () =>
   cmsGet("policies/terms-and-conditions");
 

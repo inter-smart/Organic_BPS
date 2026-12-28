@@ -11,7 +11,7 @@ import MetaTags from "@/components/common/meta-tags";
 import { cmsGet } from "@/lib/cms";
 import { buildMetadata, cmsMeta } from "@/lib/seo";
 
-// const CACHE = false;
+
 const getHome = () => cmsGet("home");
 
 export async function generateMetadata() {
@@ -44,12 +44,14 @@ export default async function HomePage() {
     section_eight,
   } = home_cms ?? {};
 
+  console.log("map_details", map_details);
+
   return (
     <main>
       <MetaTags html={data.banner?.other_meta_tags} />
       {sliders && <Hero data={sliders} />}
       {section_one && <WhatWeDo data={section_one} title={section_one.title} />}
-      {section_two && (
+      {(section_two && map_details.length > 0) && (
         <GlobeImpact
           data={section_two}
           pins={map_details}
