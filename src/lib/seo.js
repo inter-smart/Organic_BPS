@@ -19,7 +19,7 @@ export function cmsMeta(source) {
   };
 }
 
-// path is the route, e.g. "/blog/my-post". The page owns title, description,
+// path is the route, e.g. "/blogs/my-post". The page owns title, description,
 // keywords, robots and canonical; the CMS tags only add or override og/twitter.
 export function buildMetadata(
   { title, description, keywords, otherMetaTags, robots },

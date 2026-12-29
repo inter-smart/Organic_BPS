@@ -70,7 +70,7 @@ export default function PerspectivesSlider({ items = [], labels }) {
                     {item.small_description}
                   </p>
                   <a
-                    href={`/blog/${item.slug}`}
+                    href={`/blogs/${item.slug}`}
                     className="group mt-6 flex w-fit items-center gap-4 text-base font-semibold text-basecolor14 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-basecolor3 lg:mt-auto lg:pt-[calc(24*var(--u))] lg:text-[clamp(14px,calc(18*var(--u)),18px)]"
                   >
                     Read the article

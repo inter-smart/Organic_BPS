@@ -86,7 +86,7 @@ export default function InsightSlider({ items = [] }) {
                   <h3 className="text-lg/[1.4] font-medium sm:text-xl/[1.4] lg:text-card">
                     {item?.slug ? (
                       <Link
-                        href={`/blog/${item.slug}`}
+                        href={`/blogs/${item.slug}`}
                         className="outline-none after:absolute after:inset-0 after:rounded-[30px]"
                       >
                         {item.title}

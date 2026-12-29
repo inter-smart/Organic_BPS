@@ -7,7 +7,7 @@ export const layout_data = {
       { id: 2, label: "What we do", href: "/what-we-do" },
       { id: 3, label: "How We Work", href: "/how-we-work" },
       { id: 4, label: "Who we are", href: "/who-we-are" },
-      { id: 5, label: "Blogs", href: "/blog" },
+      { id: 5, label: "Insights", href: "/blogs" },
       { id: 6, label: "Contact", href: "/contact" },
     ],
   },

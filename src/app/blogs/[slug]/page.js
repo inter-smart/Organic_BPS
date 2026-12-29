@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
       title: meta.title || blog.title,
       description: meta.description || blog.small_description,
     },
-    `/blog/${blog.slug ?? slug}`,
+    `/blogs/${blog.slug ?? slug}`,
   );
 }
 

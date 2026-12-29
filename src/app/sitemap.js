@@ -7,7 +7,7 @@ const routes = [
   { path: "/what-we-do", priority: 0.8 },
   { path: "/why-purpose", priority: 0.8 },
   { path: "/how-we-work", priority: 0.8 },
-  { path: "/blog", priority: 0.7 },
+  { path: "/blogs", priority: 0.7 },
   { path: "/contact", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/terms-and-conditions", priority: 0.3 },
@@ -28,7 +28,7 @@ export default async function sitemap() {
       priority,
     })),
     ...posts.map((b) => ({
-      url: `${siteUrl}/blog/${b.slug}`,
+      url: `${siteUrl}/blogs/${b.slug}`,
       priority: 0.6,
     })),
   ];

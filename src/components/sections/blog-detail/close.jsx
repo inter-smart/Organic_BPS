@@ -9,7 +9,7 @@ export default function Close({ data, nextBlog }) {
         <div className="flex justify-end py-6 lg:py-[calc(33*var(--u))]">
           {nextBlog && (
             <Link
-              href={`/blog/${nextBlog}`}
+              href={`/blogs/${nextBlog}`}
               className="group flex items-center gap-2.5 text-base font-semibold text-basecolor7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-basecolor3 lg:text-[clamp(14px,calc(18*var(--u)),18px)]"
             >
               Next perspective

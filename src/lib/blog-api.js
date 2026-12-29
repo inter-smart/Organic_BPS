@@ -29,7 +29,7 @@ export function mapBlog(blog) {
   return {
     id: blog.id,
     slug: blog.slug,
-    href: `/blog/${blog.slug}`,
+    href: `/blogs/${blog.slug}`,
     category: blog.category_name,
     date: isoDate(blog.published_on),
     readTime: parseInt(blog.duration, 10) || null,

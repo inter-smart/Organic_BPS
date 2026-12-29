@@ -28,6 +28,12 @@ const nextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    // the blog moved to /blogs; keeps shared and indexed links working
+    return [
+      { source: "/blog/:path*", destination: "/blogs/:path*", permanent: true },
+    ];
+  },
   async headers() {
     const rules = [
       {

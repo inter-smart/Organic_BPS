@@ -13,7 +13,7 @@ const getBlogs = () => cmsGet("blogs");
 
 export async function generateMetadata() {
   const { data } = await getBlogs();
-  return buildMetadata(cmsMeta(data?.banner), "/blog");
+  return buildMetadata(cmsMeta(data?.banner), "/blogs");
 }
 
 export default async function BlogPage() {

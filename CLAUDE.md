@@ -210,3 +210,6 @@ Follow these in new builds; they replace the older behaviour described above whe
 
 ## Asset caching (2026-12-28)
 - `next.config.mjs` sends `Cache-Control: public, max-age=2592000` for `/images` and `/videos` and sets `images.minimumCacheTTL` to 30 days. Image quality stays at 100. Give a replaced file a new name, or browsers keep the old one for up to 30 days.
+
+## Blog route (2026-12-29)
+- The blog lives at `/blogs` and `/blogs/<slug>` (earlier notes saying `/blog` are old). `next.config.mjs` `redirects()` sends `/blog/*` to `/blogs/*` permanently.
