@@ -5,7 +5,8 @@ import NumberTicker from "@/components/common/number-ticker";
 import Parallax from "@/components/common/parallax";
 import Reveal from "@/components/common/reveal";
 import { renderTitle } from "@/components/common/rich-text";
-import { figure } from "@/lib/cms-text";
+import { figure, link } from "@/lib/cms-text";
+import Button from "@/components/common/button";
 
 const scroll = { label: "Scroll to the next section", href: "#our-story" };
 
@@ -58,6 +59,20 @@ export default function Hero({ banner }) {
               {/* <RichLines lines={title} /> */}
               {renderTitle(banner?.banner_title)}
             </Heading>
+
+
+            {link(banner?.button_link) ? (
+              <Reveal
+                variant="up"
+                delay={0.3}
+                className="mt-8 lg:mt-[calc(50*var(--u))]"
+                immediate
+              >
+                <Button href={link(banner?.button_link)} variant="dark">
+                  {banner?.button_name}
+                </Button>
+              </Reveal>
+            ) : null}
           </Reveal>
 
           <div className="lg:pl-[calc(9*var(--u))]">
@@ -70,6 +85,7 @@ export default function Hero({ banner }) {
                 dangerouslySetInnerHTML={{ __html: banner.banner_description }}
               />
             ) : null}
+
 
             <Reveal
               variant="up"

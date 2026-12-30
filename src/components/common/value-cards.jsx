@@ -89,12 +89,13 @@ export default function ValueCards({ items = [] }) {
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>
-              <p className="text-base/[1.4] font-medium text-white lg:text-label 1xl:text-xl 3xl:text-[25px]">
+               <h3 className="text-2xl/[1.15] font-bold text-white sm:text-4xl/[1.15] lg:text-value 1xl:text-5xl 3xl:text-[67px]">
                 {item?.title}
-              </p>
-              <h3 className="text-2xl/[1.15] font-bold text-white sm:text-4xl/[1.15] lg:text-value 1xl:text-5xl 1xl:mt-5 3xl:text-[67px]">
-                {item?.description}
               </h3>
+              <p className="text-base/[1.4] font-medium text-white lg:text-label 1xl:text-xl 3xl:text-[25px] 1xl:mt-5">
+                {item?.description}
+              </p>
+             
             </div>
           </div>
         </li>
