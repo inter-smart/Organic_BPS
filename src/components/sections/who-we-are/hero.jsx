@@ -21,7 +21,7 @@ export default function Hero({ banner }) {
     <section
       id="hero"
       aria-labelledby="who-hero-title"
-      className="relative isolate flex h-svh min-h-150 flex-col justify-end overflow-hidden bg-basecolor4 text-white"
+      className="relative isolate flex min-h-[max(100svh,calc(var(--spacing)*150))] flex-col justify-end overflow-hidden bg-basecolor4 text-white"
     >
       <Parallax
         className="absolute inset-0 -z-10"
